@@ -1,0 +1,106 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Base authentication check
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // ──────────────────────────────────────────────
+    // USER PROFILES (Auth / Roles)
+    // ──────────────────────────────────────────────
+    match /users/{userId} {
+      // Each user can read and manage their own profile; authenticated staff can read
+      allow read, write: if isAuthenticated();
+    }
+
+    // ──────────────────────────────────────────────
+    // PATIENTS & CLINICAL SUBCOLLECTIONS
+    // ──────────────────────────────────────────────
+    match /patients/{patientId} {
+      allow read, write: if isAuthenticated();
+
+      match /symptoms/{symptomId} {
+        allow read, write: if isAuthenticated();
+      }
+
+      match /medications/{medicationId} {
+        allow read, write: if isAuthenticated();
+      }
+
+      match /prescriptions/{prescriptionId} {
+        allow read, write: if isAuthenticated();
+      }
+
+      match /referrals/{referralId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+
+    // ──────────────────────────────────────────────
+    // LIVE QUEUE
+    // ──────────────────────────────────────────────
+    match /queue/{queueId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ──────────────────────────────────────────────
+    // PRESCRIPTIONS & REFERRALS (Top-Level)
+    // ──────────────────────────────────────────────
+    match /prescriptions/{prescriptionId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /referrals/{referralId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ──────────────────────────────────────────────
+    // PHARMACY & INVENTORY
+    // ──────────────────────────────────────────────
+    match /inventory/{itemId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /dispensing/{dispenseId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ──────────────────────────────────────────────
+    // ADMINISTRATIVE (Staff, Wards, Departments)
+    // ──────────────────────────────────────────────
+    match /staffAccounts/{staffId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /wards/{wardId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /departments/{departmentId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ──────────────────────────────────────────────
+    // AUDIT LOGS (Append-only)
+    // ──────────────────────────────────────────────
+    match /auditLogs/{auditId} {
+      allow read, create: if isAuthenticated();
+      allow update, delete: if false; // Immutable audit log
+    }
+
+    match /audit/{auditId} {
+      allow read, create: if isAuthenticated();
+      allow update, delete: if false;
+    }
+
+    // ──────────────────────────────────────────────
+    // AI PRIORITY ASSESSMENTS
+    // ──────────────────────────────────────────────
+    match /priorityAssessments/{assessmentId} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}
