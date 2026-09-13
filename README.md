@@ -42,17 +42,4 @@
 * **AI Integration:** Google Gemini API
 * **Hardware Integrations:** Web NFC API, QR Code Scanner / Generator
 
----
 
-## 🚀 Getting Started
-
-### 1. Prerequisites
-Ensure you have the following installed:
-* [Node.js](https://nodejs.org/) (v18 or higher recommended)
-* [npm](https://www.npmjs.com/) or `yarn` / `pnpm`
-* A [Firebase Project](https://console.firebase.google.com/)
-
-### 2. Clone the Repository
-```bash
-git clone https://github.com/1-byte-01/QuadCore.git
-cd QuadCore
