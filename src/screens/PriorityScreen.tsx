@@ -118,7 +118,7 @@ export default function PriorityScreen({
             Firebase AI Logic Clinical Evaluation in Progress...
           </h3>
           <p className="text-xs text-brand-700">
-            Checking on-device Gemini Nano model with automatic cloud fallback (gemini-2.5-flash-lite).
+            Checking on-device Gemini Nano model with automatic cloud fallback (gemini-3.5-flash-lite).
           </p>
         </div>
       )}

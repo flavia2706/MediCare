@@ -10,7 +10,7 @@
 
 **MediGuide** is an intelligent, full-stack hospital management and clinical triage platform. Designed for rural Primary Health Centres (PHCs) and resource-constrained clinics, MediGuide streamlines patient onboarding, digital health cards (NFC/QR), queue prioritization, clinical records, and pharmacy dispensing.
 
-All artificial intelligence in MediGuide is powered exclusively by **Firebase AI Logic** (`firebase/ai`), using a client-side hybrid inference architecture that prioritizes local on-device execution (Chrome Prompt API / Gemini Nano) with automatic cloud fallback to `gemini-2.5-flash-lite`.
+All artificial intelligence in MediGuide is powered exclusively by **Firebase AI Logic** (`firebase/ai`), using a client-side hybrid inference architecture that prioritizes local on-device execution (Chrome Prompt API / Gemini Nano) with automatic cloud fallback to `gemini-3.5-flash-lite`.
 
 ---
 
@@ -21,7 +21,7 @@ For the **#BuildHybridAI 2026** hackathon, MediGuide was upgraded to a unified, 
 1. **Core Clinical Triage Migration to Firebase AI Logic (`src/lib/geminiService.ts`)**:
    - Migrated the application's primary clinical feature from legacy `@google/generative-ai` direct client calls to official **Firebase AI Logic (`firebase/ai`)**.
    - Removed client-side Gemini API key exposure entirely. All cloud-directed inference routes through `GoogleAIBackend` protected by Firebase App Check.
-   - Configured `InferenceMode.PREFER_ON_DEVICE`: attempts local Gemini Nano execution first, seamlessly falling back to `gemini-2.5-flash-lite` in the cloud.
+   - Configured `InferenceMode.PREFER_ON_DEVICE`: attempts local Gemini Nano execution first, seamlessly falling back to `gemini-3.5-flash-lite` in the cloud.
    - Implemented a **Clinical Safety Acuity Guard**: AI suggestions may only confirm or elevate triage priority, never de-escalate acuity below the deterministic rule baseline when red-flag emergency symptoms (chest pain, respiratory distress, stroke signs, severe bleeding, unconsciousness) are recorded. Note that this clinical safety guard strictly prevents de-escalation when red-flag symptoms are present; in the absence of red-flag symptoms, normal clinical discretion and AI evaluation apply.
    - Deterministic rule-based triage (`calculateRuleBasedPriority`) guarantees clinical continuity even when completely offline without an on-device model.
 
@@ -60,7 +60,7 @@ For the **#BuildHybridAI 2026** hackathon, MediGuide was upgraded to a unified, 
                     ┌────────────────┴────────────────┐
                     ▼                                 ▼
          [ On-Device Chrome API ]           [ Cloud-Hosted Gemini ]
-        (Gemini Nano / Prompt API)          (gemini-2.5-flash-lite)
+        (Gemini Nano / Prompt API)          (gemini-3.5-flash-lite)
          - Desktop Chrome 139+              - Firebase AI Logic backend
          - Zero latency & private           - High-capacity fallback
                     │                                 │
@@ -90,7 +90,7 @@ For the **#BuildHybridAI 2026** hackathon, MediGuide was upgraded to a unified, 
 * **AI Engine:** **Firebase AI Logic (`firebase/ai`)**
   * `GoogleAIBackend` targeting Gemini Developer API
   * `InferenceMode.PREFER_ON_DEVICE`
-  * Cloud fallback model: `gemini-2.5-flash-lite`
+  * Cloud fallback model: `gemini-3.5-flash-lite`
   * Local model: Gemini Nano via Chrome Prompt API
 * **Security:** Firebase App Check (reCAPTCHA v3 & Development Debug Provider)
 * **Hardware Integrations:** Web NFC API, QR Code Scanner / Generator
@@ -140,12 +140,15 @@ When running locally with `npm run dev`:
 
 #### Path A: On-Device Inference (`ON_DEVICE`)
 1. **Browser Requirement:** Use **Desktop Chrome 139 or later** on Windows, macOS, or Linux.
-2. **Enable Experimental Flags:**
-   - Go to `chrome://flags/#optimization-guide-on-device-model` -> Select **Enabled BypassPerfRequirement**.
-   - Go to `chrome://flags/#prompt-api-for-gemini-nano` -> Select **Enabled**.
+2. **Enable Experimental Flag:**
+   - Go to `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` -> Select **Enabled**.
    - Relaunch Chrome.
-3. **Verify Component Download:**
-   - Open `chrome://components` and confirm **Optimization Guide On Device Model** is downloaded.
+3. **Verify API Availability in DevTools:**
+   - Open Chrome DevTools Console (`F12`) and run:
+     ```javascript
+     await LanguageModel.availability()
+     ```
+     Confirm the result returns `'readily'` (or `'after-download'` if currently downloading).
 4. **Initialize in MediGuide:**
    - Navigate to the **Health Guide AI** screen or run triage.
    - Click the **Initialize Model** button in the Hybrid AI Status card to trigger `initializeDeviceModel()` via a user gesture.
@@ -157,7 +160,7 @@ When running locally with `npm run dev`:
 1. Open MediGuide in any browser (standard Chrome without flags, Firefox, Edge, Safari).
 2. Run a clinical triage assessment from **Record Symptoms** -> **Assess Priority with AI** or ask a question in **Health Guide AI**.
 3. **Observation:**
-   - The SDK automatically routes to `gemini-2.5-flash-lite` in the cloud.
+   - The SDK automatically routes to `gemini-3.5-flash-lite` in the cloud.
    - The badge displays **Cloud inference (Firebase AI Logic)** with a blue cloud icon (`inferenceSource: IN_CLOUD`).
 
 #### Path C: Offline Rule-Based Fallback (`RULE_BASED`)

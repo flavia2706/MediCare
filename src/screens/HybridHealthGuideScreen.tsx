@@ -10,7 +10,7 @@
  * Architecture:
  *   - Firebase AI Logic SDK (firebase/ai)
  *   - InferenceMode.PREFER_ON_DEVICE (Chrome Prompt API → cloud fallback)
- *   - Model: gemini-2.5-flash-lite (cloud fallback)
+ *   - Model: gemini-3.5-flash-lite (cloud fallback)
  *   - Device Model: initializeDeviceModel() via user gesture
  *   - Actual inferenceSource read from SDK response metadata
  *   - App Check via src/lib/appCheck.ts
@@ -421,7 +421,7 @@ export default function HybridHealthGuideScreen() {
           </div>
           <div className="flex items-start gap-2.5">
             <div className="w-5 h-5 rounded bg-brand-100 text-brand-600 flex items-center justify-center flex-shrink-0 font-bold text-[10px]">2</div>
-            <p><strong>Cloud fallback:</strong> If Gemini Nano is uninitialized, unavailable, or on an unsupported browser, the SDK automatically routes to cloud-hosted <code>gemini-2.5-flash-lite</code>.</p>
+            <p><strong>Cloud fallback:</strong> If Gemini Nano is uninitialized, unavailable, or on an unsupported browser, the SDK automatically routes to cloud-hosted <code>gemini-3.5-flash-lite</code>.</p>
           </div>
           <div className="flex items-start gap-2.5">
             <div className="w-5 h-5 rounded bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 font-bold text-[10px]">3</div>

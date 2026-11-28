@@ -4,7 +4,7 @@
  * Upgraded for #BuildHybridAI 2026:
  * All clinical triage requests run through Firebase AI Logic (`firebase/ai`),
  * providing on-device execution first (via Chrome's Prompt API / Gemini Nano)
- * with automatic cloud fallback to gemini-2.5-flash-lite.
+ * with automatic cloud fallback to gemini-3.5-flash-lite.
  *
  * Zero key exposure: Bypasses direct API keys in the client bundle and uses
  * Firebase App Check for authenticated backend protection.
@@ -352,7 +352,7 @@ Return ONLY a valid JSON object with this exact structure:
           modelVersion = 'gemini-nano-on-device';
         } else if (rawSource === 'in_cloud' || rawSource === InferenceSource.IN_CLOUD) {
           inferenceSource = 'IN_CLOUD';
-          modelVersion = 'gemini-2.5-flash-lite';
+          modelVersion = 'gemini-3.5-flash-lite';
         } else {
           // Unrecognized inference source must not be labelled IN_CLOUD; keep RULE_BASED
           inferenceSource = 'RULE_BASED';

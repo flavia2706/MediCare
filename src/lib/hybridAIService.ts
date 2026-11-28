@@ -12,7 +12,7 @@
  *   - Firebase AI Logic SDK (firebase/ai)
  *   - Backend: GoogleAIBackend (Gemini Developer API)
  *   - Hybrid Mode: InferenceMode.PREFER_ON_DEVICE
- *   - Fallback Cloud Model: gemini-2.5-flash-lite (Firebase AI Logic supported default)
+ *   - Fallback Cloud Model: gemini-3.5-flash-lite (Firebase AI Logic supported default)
  *   - On-device Model Initialization: initializeDeviceModel() via user gesture
  *   - Inference Source: Read directly from result.response.inferenceSource metadata
  *   - App Check: Protected via src/lib/appCheck.ts
@@ -125,7 +125,8 @@ function getSharedAI(): ReturnType<typeof getAI> {
 
 /**
  * Gets or creates the GenerativeModel singleton configured for patient health education.
- * Cloud fallback model: gemini-2.5-flash-lite with HEALTH_EDUCATION_SYSTEM_PROMPT.
+ * Cloud fallback model: gemini-3.5-flash-lite with HEALTH_EDUCATION_SYSTEM_PROMPT.
+ * On-device Prompt API: onDeviceParams with system prompt and English I/O expectation.
  */
 export function getHealthGuideModel(): GenerativeModel {
   if (_healthGuideModel) return _healthGuideModel;
@@ -134,8 +135,20 @@ export function getHealthGuideModel(): GenerativeModel {
   _healthGuideModel = getGenerativeModel(ai, {
     mode: InferenceMode.PREFER_ON_DEVICE,
     inCloudParams: {
-      model: 'gemini-2.5-flash-lite',
+      model: 'gemini-3.5-flash-lite',
       systemInstruction: HEALTH_EDUCATION_SYSTEM_PROMPT,
+    },
+    onDeviceParams: {
+      createOptions: {
+        expectedInputs: [{ type: 'text', languages: ['en'] }],
+        expectedOutputs: [{ type: 'text', languages: ['en'] }],
+        initialPrompts: [
+          {
+            role: 'system',
+            content: [{ type: 'text', value: HEALTH_EDUCATION_SYSTEM_PROMPT }],
+          },
+        ],
+      },
     },
   });
 
@@ -150,7 +163,8 @@ export const TRIAGE_SYSTEM_PROMPT =
 
 /**
  * Gets or creates the GenerativeModel singleton configured for clinical acuity triage.
- * Cloud fallback model: gemini-2.5-flash-lite with TRIAGE_SYSTEM_PROMPT.
+ * Cloud fallback model: gemini-3.5-flash-lite with TRIAGE_SYSTEM_PROMPT.
+ * On-device Prompt API: onDeviceParams with system prompt and English I/O expectation.
  */
 export function getTriageModel(): GenerativeModel {
   if (_triageModel) return _triageModel;
@@ -159,8 +173,20 @@ export function getTriageModel(): GenerativeModel {
   _triageModel = getGenerativeModel(ai, {
     mode: InferenceMode.PREFER_ON_DEVICE,
     inCloudParams: {
-      model: 'gemini-2.5-flash-lite',
+      model: 'gemini-3.5-flash-lite',
       systemInstruction: TRIAGE_SYSTEM_PROMPT,
+    },
+    onDeviceParams: {
+      createOptions: {
+        expectedInputs: [{ type: 'text', languages: ['en'] }],
+        expectedOutputs: [{ type: 'text', languages: ['en'] }],
+        initialPrompts: [
+          {
+            role: 'system',
+            content: [{ type: 'text', value: TRIAGE_SYSTEM_PROMPT }],
+          },
+        ],
+      },
     },
   });
 
@@ -278,10 +304,6 @@ export async function askHealthGuide(question: string): Promise<HybridHealthGuid
 
   try {
     const model = getHealthGuideModel();
-    // System instruction handling:
-    // Cloud inference takes systemInstruction directly from inCloudParams (configured on getHealthGuideModel).
-    // On-device Chrome Prompt API / Gemini Nano execution receives the user question directly without
-    // prepending repetitive system prompt headers into the cloud request body.
     const result = await model.generateContent(question.trim());
     const response = result.response;
     const responseText = response.text();
@@ -424,8 +446,8 @@ export function checkBrowserCompatibility(): {
       hasPromptAPI: false,
       chromeMajor,
       reason:
-        `Desktop Chrome ${chromeMajor} detected. Enable chrome://flags/#optimization-guide-on-device-model ` +
-        'and chrome://flags/#prompt-api-for-gemini-nano to activate the Prompt API.',
+        `Desktop Chrome ${chromeMajor} detected. Enable chrome://flags/#prompt-api-for-gemini-nano-multimodal-input ` +
+        'and relaunch Chrome to activate the Prompt API (verify with `await LanguageModel.availability()` in DevTools).',
       browser: `Chrome ${chromeMajor} (Desktop)`,
     };
   }
