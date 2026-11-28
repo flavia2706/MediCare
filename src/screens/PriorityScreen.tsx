@@ -15,6 +15,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { ScreenHeader, StatusBadge } from '@/components/ui';
+import InferenceSourceBadge from '@/components/InferenceSourceBadge';
 import { addQueueEntry, getQueueEntryForPatient, updateQueueStatus, getAllQueueEntries } from '@/data/patientStore';
 import { requestPriorityAssessment } from '@/lib/geminiService';
 import type { PriorityAssessment } from '@/lib/repositories/priorityRepository';
@@ -114,10 +115,10 @@ export default function PriorityScreen({
             <Sparkles className="w-6 h-6 animate-spin" />
           </div>
           <h3 className="text-base font-bold text-brand-950 mb-1">
-            Gemini AI Clinical Evaluation in Progress...
+            Firebase AI Logic Clinical Evaluation in Progress...
           </h3>
           <p className="text-xs text-brand-700">
-            Analyzing symptoms, patient history, duration, and clinical risk factors.
+            Checking on-device Gemini Nano model with automatic cloud fallback (gemini-2.5-flash-lite).
           </p>
         </div>
       )}
@@ -174,19 +175,9 @@ export default function PriorityScreen({
                     : `${activePriority.toUpperCase()} PRIORITY`}
                 </StatusBadge>
 
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-[11px] font-semibold text-slate-700">
-                  {isGeminiModel ? (
-                    <>
-                      <Sparkles className="w-3 h-3 text-purple-600" />
-                      Gemini 1.5 Flash
-                    </>
-                  ) : (
-                    <>
-                      <Shield className="w-3 h-3 text-slate-500" />
-                      Clinical Rule Engine
-                    </>
-                  )}
-                </span>
+                <InferenceSourceBadge
+                  source={assessment?.inferenceSource ?? (isGeminiModel ? 'IN_CLOUD' : 'RULE_BASED')}
+                />
 
                 {assessment && (
                   <span className="text-xs text-slate-500 font-medium">

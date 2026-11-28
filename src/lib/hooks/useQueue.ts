@@ -15,5 +15,6 @@ export function useQueue() {
     queue: data ?? [],
     loading,
     error,
+    refetch: () => {},
   };
 }

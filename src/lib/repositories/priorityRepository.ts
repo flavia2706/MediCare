@@ -29,6 +29,7 @@ export interface PriorityAssessment {
   reviewedAt?: string;
   finalPriority?: 'high' | 'medium' | 'low';
   overrideReason?: string;
+  inferenceSource?: 'ON_DEVICE' | 'IN_CLOUD' | 'RULE_BASED';
 }
 
 const COLLECTION = 'priorityAssessments';
@@ -51,6 +52,7 @@ function docToAssessment(id: string, data: DocumentData): PriorityAssessment {
     reviewedAt: data.reviewedAt,
     finalPriority: data.finalPriority,
     overrideReason: data.overrideReason,
+    inferenceSource: data.inferenceSource,
   };
 }
 

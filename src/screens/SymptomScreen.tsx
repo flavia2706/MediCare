@@ -256,7 +256,7 @@ export default function SymptomScreen({ onAssess, patient, staffId, staffRole }:
           symptomsCount={allSelectedLabels.length}
           assignedPriority={severity === 'high' ? 'high' : severity === 'moderate' ? 'medium' : 'low'}
           title="Clinical Triage AI Analysis"
-          subtitle="Gemini 1.5 Flash synthesizing symptom urgency & queue depth"
+          subtitle="Firebase AI Logic synthesizing symptom urgency & queue depth via hybrid inference"
           onComplete={() => {
             setShowAIBuffer(false);
             onAssess({

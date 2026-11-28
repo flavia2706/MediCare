@@ -50,6 +50,7 @@ import {
   deleteWard,
   addDepartment,
   updateDepartment,
+  deleteDepartment,
 } from '@/lib/repositories';
 import AdminAnalyticsScreen from '@/screens/AdminAnalyticsScreen';
 import { DEMO_HOSPITALS } from '@/data/demoData';

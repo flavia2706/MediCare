@@ -32,9 +32,12 @@ export type ScreenId =
   | 'admin-staff'
   | 'admin-wards'
   | 'admin-system'
-  | 'admin-audit';
+  | 'admin-audit'
+  | 'hybrid-health-guide';
 
 export type Connectivity = 'online' | 'offline';
+
+export type PriorityLevel = 'high' | 'medium' | 'low';
 
 export type SyncStatus = 'synced' | 'pending' | 'uploading' | 'conflict-check' | 'review';
 

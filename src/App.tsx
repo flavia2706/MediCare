@@ -20,6 +20,7 @@ import {
   Building2,
   Activity,
   BarChart3,
+  BookOpen,
 } from 'lucide-react';
 import type { ScreenId, Patient, UserRole } from '@/types';
 import EmergencyScreen from '@/screens/EmergencyScreen';
@@ -48,6 +49,7 @@ import PatientListScreen from '@/screens/PatientListScreen';
 import MedicationScreen from '@/screens/MedicationScreen';
 import ProfileScreen from '@/screens/ProfileScreen';
 import AdminDashboardScreen from '@/screens/AdminDashboardScreen';
+import HybridHealthGuideScreen from '@/screens/HybridHealthGuideScreen';
 import { ConnectivityIndicator } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { updateQueueStatus, getQueueEntryForPatient, addAuditEntry } from '@/data/patientStore';
@@ -65,6 +67,7 @@ const NURSE_NAV: { id: ScreenId; label: string; icon: typeof LayoutDashboard }[]
   { id: 'sync', label: 'Sync', icon: RefreshCw },
   { id: 'audit', label: 'Audit', icon: FileText },
   { id: 'profile', label: 'Profile', icon: UserCircle },
+  { id: 'hybrid-health-guide', label: 'Health Guide AI', icon: BookOpen },
 ];
 
 const DOCTOR_NAV: { id: ScreenId; label: string; icon: typeof LayoutDashboard }[] = [
@@ -77,6 +80,7 @@ const DOCTOR_NAV: { id: ScreenId; label: string; icon: typeof LayoutDashboard }[
   { id: 'sync', label: 'Sync', icon: RefreshCw },
   { id: 'audit', label: 'Audit', icon: FileText },
   { id: 'profile', label: 'Profile', icon: UserCircle },
+  { id: 'hybrid-health-guide', label: 'Health Guide AI', icon: BookOpen },
 ];
 
 const PHARMACY_NAV = [
@@ -95,6 +99,7 @@ const STAFF_NAV: { id: ScreenId; label: string; icon: typeof LayoutDashboard }[]
   { id: 'sync', label: 'Sync', icon: RefreshCw },
   { id: 'audit', label: 'Audit', icon: FileText },
   { id: 'profile', label: 'Profile', icon: UserCircle },
+  { id: 'hybrid-health-guide', label: 'Health Guide AI', icon: BookOpen },
 ];
 
 export default function App() {
@@ -576,6 +581,8 @@ export default function App() {
         );
       case 'profile':
         return <ProfileScreen profile={staffProfile} email={auth.user?.email ?? ''} onUpdate={auth.updateProfile} onSignOut={doLogout} />;
+      case 'hybrid-health-guide':
+        return <HybridHealthGuideScreen />;
       default:
         return (
           <DashboardScreen

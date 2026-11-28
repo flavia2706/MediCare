@@ -19,7 +19,7 @@ export default function AIPrioritizationBuffer({
   assignedPriority = 'high',
   onComplete,
   title = 'AI Clinical Triage Prioritization',
-  subtitle = 'Gemini 1.5 Flash analyzing acuity & queue rank in real time',
+  subtitle = 'Firebase AI Logic evaluating acuity & queue rank via hybrid inference',
 }: AIPrioritizationBufferProps) {
   const [step, setStep] = useState(0);
   const [progress, setProgress] = useState(15);
@@ -31,8 +31,8 @@ export default function AIPrioritizationBuffer({
       icon: Activity,
     },
     {
-      label: 'Gemini 1.5 Flash Acuity Matrix Evaluation',
-      detail: `Analyzing ${symptomsCount} multi-system symptoms against clinical red flags`,
+      label: 'Firebase AI Logic Acuity Matrix Evaluation',
+      detail: `Analyzing ${symptomsCount} multi-system symptoms (PREFER_ON_DEVICE + Cloud fallback)`,
       icon: Brain,
     },
     {
@@ -183,7 +183,7 @@ export default function AIPrioritizationBuffer({
             <ShieldCheck className="w-4 h-4 text-teal-400" />
             <span>Staff supervised clinical AI buffer</span>
           </div>
-          <span className="font-mono text-[11px] text-slate-500">Spark Plan Direct Mode</span>
+          <span className="font-mono text-[11px] text-slate-500">Firebase AI Logic Hybrid</span>
         </div>
       </div>
     </div>
