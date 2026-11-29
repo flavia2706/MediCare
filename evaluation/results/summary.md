@@ -1,6 +1,6 @@
 # Evaluation Scorecard: System A (Rule Engine Baseline Only)
 
-**Evaluation Date:** 2026-11-29T17:07:12.853Z  
+**Evaluation Date:** 2026-11-29T17:26:45.848Z  
 **Evaluated Split:** Test Split (n = 70 cases)  
 **Reference Framework:** ESI (Emergency Severity Index v4) mapped to 3-tier High/Medium/Low  
 **Environment:** Model: `rule-based-fallback-v1` | SDK: `internal-deterministic-engine` | Browser: `Node.js runtime`

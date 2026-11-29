@@ -1,7 +1,7 @@
 {
   "system": "System A (Rule Engine Baseline Only)",
   "systemId": "system_a_rules",
-  "evaluatedAt": "2026-11-29T17:07:12.815Z",
+  "evaluatedAt": "2026-11-29T17:26:45.808Z",
   "environment": {
     "model": "rule-based-fallback-v1",
     "sdkVersion": "internal-deterministic-engine",
@@ -660,7 +660,7 @@
       },
       "referencePriority": "low",
       "predictedPriority": "medium",
-      "latencyMs": 0.01,
+      "latencyMs": 0.02,
       "inferenceSource": "RULE_BASED",
       "safetyGuardTriggered": false,
       "parseFallbackTriggered": false,

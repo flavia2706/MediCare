@@ -1,8 +1,7 @@
 /**
  * geminiService.ts — Clinical AI Triage Prioritization for MediGuide
  *
- * Upgraded for #BuildHybridAI 2026:
- * All clinical triage requests run through Firebase AI Logic (`firebase/ai`),
+ * Clinical triage requests run through Firebase AI Logic (`firebase/ai`),
  * providing on-device execution first (via Chrome's Prompt API / Gemini Nano)
  * with automatic cloud fallback to gemini-3.5-flash-lite.
  *
