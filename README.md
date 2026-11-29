@@ -125,7 +125,7 @@ MediGuide uses a layered hybrid decision architecture designed for clinical safe
 
 ## 4. Evaluation Suite
 
-To satisfy clinical research and hackathon evaluation criteria, MediGuide includes a reproducible evaluation suite located in [`evaluation/`](file:///c:/Users/USER/MediCore/evaluation/).
+To satisfy clinical research and hackathon evaluation criteria, MediGuide includes a reproducible evaluation suite located in [`evaluation/`](evaluation/).
 
 ### Metric Definitions
 - **High-Acuity Recall (Headline Safety Metric):** The sensitivity of the system on true high-acuity (emergent / ESI 1–2) cases:
@@ -143,12 +143,12 @@ To satisfy clinical research and hackathon evaluation criteria, MediGuide includ
 - **Bootstrap 95% Confidence Intervals:** Computed via 1,000 bootstrap resamples with a fixed seed (`42`).
 
 ### Dataset Construction & Reference Mapping
-- **Vignettes:** 100 synthetic clinical cases constructed in [`evaluation/data/`](file:///c:/Users/USER/MediCore/evaluation/data/) adhering strictly to MediGuide's input schema. No real patient data is used.
+- **Vignettes:** 100 synthetic clinical cases constructed in [`evaluation/data/`](evaluation/data/) adhering strictly to MediGuide's input schema. No real patient data is used.
 - **Reference Standard:** Mapped from published triage frameworks (**Emergency Severity Index v4** and **Manchester Triage System**):
   - **`high`** $\leftarrow$ ESI Level 1 (Resuscitation) & Level 2 (Emergent / High Risk)
   - **`medium`** $\leftarrow$ ESI Level 3 (Urgent / 2+ resources needed, stable vitals)
   - **`low`** $\leftarrow$ ESI Level 4 & Level 5 (Semi-urgent / Non-urgent / 0–1 resource needed)
-- **Review Notice:** All reference labels are explicitly marked **`reviewed: false`** and **`label_source: "ESI v4 / MTS mapped framework (DRAFT)"`**. These draft reference labels represent computational baselines and are **not verified human clinician gold standards**. A clinician validation checklist is provided in [`evaluation/REVIEW.md`](file:///c:/Users/USER/MediCore/evaluation/REVIEW.md).
+- **Review Notice:** All reference labels are explicitly marked **`reviewed: false`** and **`label_source: "ESI v4 / MTS mapped framework (DRAFT)"`**. These draft reference labels represent computational baselines and are **not verified human clinician gold standards**. A clinician validation checklist is provided in [`evaluation/REVIEW.md`](evaluation/REVIEW.md).
 
 ### Splits & Cryptographic Verification
 Partitioned using a deterministic pseudo-random linear congruential generator (seed: `20261129`):
@@ -191,7 +191,7 @@ npm run eval:score -- evaluation/results/system_d_results.json
 
 ## 5. Evaluation Results
 
-The table below reports point estimates and 95% bootstrap confidence intervals across the 70 held-out test cases. Only verified numbers from [`evaluation/results/rules_baseline.json`](file:///c:/Users/USER/MediCore/evaluation/results/rules_baseline.json) are reported; unrun systems remain marked as TODO:
+The table below reports point estimates and 95% bootstrap confidence intervals across the 70 held-out test cases. Only verified numbers from [`evaluation/results/rules_baseline.json`](evaluation/results/rules_baseline.json) are reported; unrun systems remain marked as TODO:
 
 | System | High-Acuity Recall (Safety) | Under-Triage Rate | Over-Triage Rate | Overall Accuracy | Quadratic Cohen's Kappa | Median Latency |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -211,7 +211,7 @@ Reference Medium          15                 5                 0           20
 Reference Low              3                15                 3           21
 Total                     44                23                 3           70
 ```
-The heuristic rule engine escalated 15 of 20 medium-acuity cases and 3 of 21 low-acuity cases to `high`, and 15 of 21 low-acuity cases to `medium`. In a live clinical setting, this heuristic baseline would create significant emergency queue crowding. This demonstrates precisely why generative language models with nuanced clinical reasoning are desirable—provided they are constrained by a deterministic safety guard to prevent dangerous under-triage.
+The heuristic rule engine escalated 15 of 20 medium-acuity cases and 3 of 21 low-acuity cases to `high`, and 15 of 21 low-acuity cases to `medium`. In a live clinical setting, this heuristic baseline would create significant emergency queue crowding. Whether AI-assisted triage can reduce over-triage without increasing under-triage is the question Systems B, C and D are designed to test; those results are not yet reported.
 
 ---
 
@@ -289,19 +289,28 @@ npm run dev
 ```
 
 ### Demo Logins (Role-Based Access)
-In this demonstration environment, portal views are determined by the email prefix:
-- **Doctor Portal:** `doctor@mediguide.phc`
-- **Nurse / Triage Portal:** `nurse@mediguide.phc`
-- **Staff Portal:** `staff@mediguide.phc`
-- **Pharmacy Portal:** `pharmacy@mediguide.phc`
-- **Admin & Evaluation Portal:** `admin@mediguide.phc`
+
+The platform provides predefined demonstration accounts corresponding to each clinical and administrative role in the Primary Health Centre.
+
+| Role | Email | Password | Access Scope |
+|---|---|---|---|
+| **Nurse** | `nurse@phc.gov.in` | `nurse123` | Patient identification, symptom recording, triage assessment, queue view |
+| **Doctor** | `doctor@phc.gov.in` | `doctor123` | Clinical records, consultation queue, prescriptions, referrals |
+| **Staff** | `staff@phc.gov.in` | `staff123` | Registration clerk, search, triage recording, queue, audit |
+| **Pharmacy** | `pharmacy@phc.gov.in` | `pharma123` | Medication dispensing portal, inventory thresholds, stock audits |
+| **Admin** | `admin@phc.gov.in` | `admin123` | Master hospital admin, staff accounts, wards, system analytics |
+
+> **Operational & Provisioning Notes:**
+> - **Auto-Provisioning on First Login:** On a fresh Firebase project where these accounts do not yet exist in Firebase Authentication, [`LoginScreen.tsx`](src/screens/LoginScreen.tsx) automatically provisions and registers the corresponding demo profile upon the first sign-in attempt with these credentials.
+> - **Demo Purpose Only:** These accounts are intended exclusively for local evaluation and functional demonstrations. In production deployments, staff accounts must be provisioned by a hospital administrator with server-verified Firebase Custom Claims.
+> - **Accessing `/evaluate`:** The staff-facing Clinical AI Evaluation runner (`/evaluate`) is available to users logged in with **Admin**, **Doctor**, **Nurse**, or **Staff** roles (navigable directly from the sidebar navigation menu under **AI Evaluation**). It is not exposed to patient or pharmacy portals.
 
 ---
 
 ## 9. What I Would Do With Another Month
 
 1. **Prospective Silent Clinical Study:** Run MediGuide in parallel with triage nurses at a rural community clinic, logging recommendations without exposing them to staff to measure real-world concordance.
-2. **Clinical Delphi Panel Review:** Convene an independent panel of 5 emergency physicians to independently adjudicate a 500-case vignette corpus using the protocol in [`evaluation/REVIEW.md`](file:///c:/Users/USER/MediCore/evaluation/REVIEW.md).
+2. **Clinical Delphi Panel Review:** Convene an independent panel of 5 emergency physicians to independently adjudicate a 500-case vignette corpus using the protocol in [`evaluation/REVIEW.md`](evaluation/REVIEW.md).
 3. **Vital Signs Integration:** Extend the input schema to capture numerical vitals (blood pressure, pulse oximetry, heart rate, temperature) and calibrate pediatric vital sign thresholds.
 4. **Multilingual Vernacular Support:** Adapt prompt engineering and the red-flag guard to support Hindi, Marathi, and regional rural dialects.
 5. **Dynamic Calibrated Thresholds:** Tune the heuristic rule engine weights using the dev split to reduce the 47.1% over-triage rate while preserving $>95\%$ high-acuity recall.
