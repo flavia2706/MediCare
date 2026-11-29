@@ -137,6 +137,10 @@ export function getHealthGuideModel(): GenerativeModel {
     inCloudParams: {
       model: 'gemini-3.5-flash-lite',
       systemInstruction: HEALTH_EDUCATION_SYSTEM_PROMPT,
+      generationConfig: {
+        maxOutputTokens: 600,
+        temperature: 0.2,
+      },
     },
     onDeviceParams: {
       createOptions: {
@@ -175,6 +179,11 @@ export function getTriageModel(): GenerativeModel {
     inCloudParams: {
       model: 'gemini-3.5-flash-lite',
       systemInstruction: TRIAGE_SYSTEM_PROMPT,
+      generationConfig: {
+        maxOutputTokens: 250,
+        temperature: 0.1,
+        responseMimeType: 'application/json',
+      },
     },
     onDeviceParams: {
       createOptions: {

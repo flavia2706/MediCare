@@ -108,6 +108,14 @@ export default function PriorityScreen({
         </button>
       </ScreenHeader>
 
+      {/* Regulatory & Safety Notice */}
+      <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-2.5 text-amber-900 text-xs">
+        <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+        <div>
+          <span className="font-bold">Investigational Decision Support:</span> MediGuide Triage Priority is an experimental clinical decision-support tool. <strong>It is NOT a certified medical device and has NOT been clinically validated.</strong> Triage priority suggestions must never override clinical assessment by licensed medical staff.
+        </div>
+      </div>
+
       {/* Loading Banner */}
       {loading && (
         <div className="card p-8 mb-4 border-2 border-brand-200 bg-brand-50/50 text-center animate-pulse">

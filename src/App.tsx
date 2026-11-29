@@ -21,6 +21,7 @@ import {
   Activity,
   BarChart3,
   BookOpen,
+  FlaskConical,
 } from 'lucide-react';
 import type { ScreenId, Patient, UserRole } from '@/types';
 import EmergencyScreen from '@/screens/EmergencyScreen';
@@ -50,6 +51,7 @@ import MedicationScreen from '@/screens/MedicationScreen';
 import ProfileScreen from '@/screens/ProfileScreen';
 import AdminDashboardScreen from '@/screens/AdminDashboardScreen';
 import HybridHealthGuideScreen from '@/screens/HybridHealthGuideScreen';
+import EvaluateScreen from '@/screens/EvaluateScreen';
 import { ConnectivityIndicator } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { updateQueueStatus, getQueueEntryForPatient, addAuditEntry } from '@/data/patientStore';
@@ -68,6 +70,7 @@ const NURSE_NAV: { id: ScreenId; label: string; icon: typeof LayoutDashboard }[]
   { id: 'audit', label: 'Audit', icon: FileText },
   { id: 'profile', label: 'Profile', icon: UserCircle },
   { id: 'hybrid-health-guide', label: 'Health Guide AI', icon: BookOpen },
+  { id: 'evaluate', label: 'AI Evaluation', icon: FlaskConical },
 ];
 
 const DOCTOR_NAV: { id: ScreenId; label: string; icon: typeof LayoutDashboard }[] = [
@@ -81,6 +84,7 @@ const DOCTOR_NAV: { id: ScreenId; label: string; icon: typeof LayoutDashboard }[
   { id: 'audit', label: 'Audit', icon: FileText },
   { id: 'profile', label: 'Profile', icon: UserCircle },
   { id: 'hybrid-health-guide', label: 'Health Guide AI', icon: BookOpen },
+  { id: 'evaluate', label: 'AI Evaluation', icon: FlaskConical },
 ];
 
 const PHARMACY_NAV = [
@@ -100,6 +104,7 @@ const STAFF_NAV: { id: ScreenId; label: string; icon: typeof LayoutDashboard }[]
   { id: 'audit', label: 'Audit', icon: FileText },
   { id: 'profile', label: 'Profile', icon: UserCircle },
   { id: 'hybrid-health-guide', label: 'Health Guide AI', icon: BookOpen },
+  { id: 'evaluate', label: 'AI Evaluation', icon: FlaskConical },
 ];
 
 export default function App() {
@@ -223,6 +228,7 @@ export default function App() {
       'admin-wards': 'Wards & Departments',
       'admin-system': 'System Overview',
       'admin-audit': 'Audit Logs',
+      evaluate: 'Clinical AI Evaluation',
       register: 'Register New Patient',
       search: 'Search Patients',
       record: 'Patient Record',
@@ -237,6 +243,7 @@ export default function App() {
       { id: 'admin-wards', label: 'Wards & Depts', icon: Building2 },
       { id: 'admin-system', label: 'System', icon: Activity },
       { id: 'admin-audit', label: 'Audit', icon: FileText },
+      { id: 'evaluate', label: 'AI Evaluation', icon: FlaskConical },
       { id: 'profile', label: 'Profile', icon: UserCircle },
     ];
 
@@ -326,6 +333,8 @@ export default function App() {
                 onRecordMedication={(p) => { setIdentificationMethod('qr'); setCurrentPatient(p); setScreen('medication'); }}
                 connectivity={connectivity}
               />
+            ) : screen === 'evaluate' ? (
+              <EvaluateScreen role={role} onBack={() => setScreen('dashboard')} />
             ) : screen === 'medication' ? (
               <MedicationScreen
                 patient={currentPatient}
@@ -583,6 +592,8 @@ export default function App() {
         return <ProfileScreen profile={staffProfile} email={auth.user?.email ?? ''} onUpdate={auth.updateProfile} onSignOut={doLogout} />;
       case 'hybrid-health-guide':
         return <HybridHealthGuideScreen />;
+      case 'evaluate':
+        return <EvaluateScreen role={role} onBack={() => setScreen('dashboard')} />;
       default:
         return (
           <DashboardScreen

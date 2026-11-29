@@ -33,7 +33,8 @@ export type ScreenId =
   | 'admin-wards'
   | 'admin-system'
   | 'admin-audit'
-  | 'hybrid-health-guide';
+  | 'hybrid-health-guide'
+  | 'evaluate';
 
 export type Connectivity = 'online' | 'offline';
 

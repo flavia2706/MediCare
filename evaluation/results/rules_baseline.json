@@ -1,0 +1,1487 @@
+{
+  "system": "System A (Rule Engine Baseline Only)",
+  "systemId": "system_a_rules",
+  "evaluatedAt": "2026-11-29T17:07:12.815Z",
+  "environment": {
+    "model": "rule-based-fallback-v1",
+    "sdkVersion": "internal-deterministic-engine",
+    "browser": "Node.js runtime",
+    "generationSettings": {
+      "deterministic": true
+    }
+  },
+  "dataset": {
+    "split": "test",
+    "totalCases": 70,
+    "testFileSha256": "2154faa05acaa2f5b13720599e58633fc33d0a038500ccd02d5555560239e43f"
+  },
+  "results": [
+    {
+      "caseId": "CASE-017",
+      "inputs": {
+        "patientId": "CASE-017",
+        "patientAge": 47,
+        "patientName": "Anita C.",
+        "symptoms": [
+          "Palpitations",
+          "Shortness of breath"
+        ],
+        "duration": "12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.23,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 47 years\",\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 47yo patient with 2 symptoms (Palpitations, Shortness of breath) of high severity over 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-024",
+      "inputs": {
+        "patientId": "CASE-024",
+        "patientAge": 44,
+        "patientName": "Vinod S.",
+        "symptoms": [
+          "Palpitations"
+        ],
+        "duration": "1 day",
+        "severity": "mild"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "medium",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Mild\",\"Symptom duration: 1 day\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 44yo patient with 1 symptoms (Palpitations) of mild severity over 1 day. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-030",
+      "inputs": {
+        "patientId": "CASE-030",
+        "patientAge": 39,
+        "patientName": "Rekha V.",
+        "symptoms": [
+          "Pain",
+          "Weakness",
+          "Nausea",
+          "Headache"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (4 symptoms present: Pain, Weakness, Nausea)\",\"Symptom duration: < 12 hours\"],\"reasoning\":\"Triage evaluation for 39yo patient with 4 symptoms (Pain, Weakness, Nausea, Headache) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-075",
+      "inputs": {
+        "patientId": "CASE-075",
+        "patientAge": 46,
+        "patientName": "Hemant M.",
+        "symptoms": [
+          "Joint swelling"
+        ],
+        "duration": "> 3 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Age factor: 46 years\",\"Reported symptom severity: Mild\",\"Extended symptom duration: > 3 days\"],\"reasoning\":\"Triage evaluation for 46yo patient with 1 symptoms (Joint swelling) of mild severity over > 3 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-012",
+      "inputs": {
+        "patientId": "CASE-012",
+        "patientAge": 24,
+        "patientName": "Priya K.",
+        "symptoms": [
+          "Severe bleeding",
+          "Pain"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "medium",
+      "latencyMs": 0.02,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\"],\"reasoning\":\"Triage evaluation for 24yo patient with 2 symptoms (Severe bleeding, Pain) of high severity over < 12 hours. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-094",
+      "inputs": {
+        "patientId": "CASE-094",
+        "patientAge": 24,
+        "patientName": "Komal N.",
+        "symptoms": [
+          "Fever",
+          "Skin rash"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "medium",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 24yo patient with 2 symptoms (Fever, Skin rash) of moderate severity over 1 day. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-022",
+      "inputs": {
+        "patientId": "CASE-022",
+        "patientAge": 64,
+        "patientName": "Kamala M.",
+        "symptoms": [
+          "Difficulty breathing"
+        ],
+        "duration": "1 day",
+        "severity": "mild"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (64 yrs) with higher decompensation risk\",\"Reported symptom severity: Mild\",\"Symptom duration: 1 day\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 64yo patient with 1 symptoms (Difficulty breathing) of mild severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-096",
+      "inputs": {
+        "patientId": "CASE-096",
+        "patientAge": 66,
+        "patientName": "Radhabai M.",
+        "symptoms": [
+          "Difficulty breathing",
+          "Palpitations"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (66 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 66yo patient with 2 symptoms (Difficulty breathing, Palpitations) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-018",
+      "inputs": {
+        "patientId": "CASE-018",
+        "patientAge": 53,
+        "patientName": "Mohan L.",
+        "symptoms": [
+          "Chest pain",
+          "Weakness",
+          "Nausea"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.02,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 53 years\",\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Chest pain, Weakness, Nausea)\",\"Symptom duration: < 12 hours\"],\"reasoning\":\"Triage evaluation for 53yo patient with 3 symptoms (Chest pain, Weakness, Nausea) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-001",
+      "inputs": {
+        "patientId": "CASE-001",
+        "patientAge": 58,
+        "patientName": "Devdas M.",
+        "symptoms": [
+          "Chest discomfort",
+          "Shortness of breath",
+          "Weakness"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high",
+        "allergies": "None known"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.02,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 58 years\",\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Chest discomfort, Shortness of breath, Weakness)\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 58yo patient with 3 symptoms (Chest discomfort, Shortness of breath, Weakness) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-042",
+      "inputs": {
+        "patientId": "CASE-042",
+        "patientAge": 90,
+        "patientName": "Gangadhar K.",
+        "symptoms": [
+          "Weakness",
+          "Headache"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (90 yrs) with higher decompensation risk\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 90yo patient with 2 symptoms (Weakness, Headache) of moderate severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-027",
+      "inputs": {
+        "patientId": "CASE-027",
+        "patientAge": 32,
+        "patientName": "Suman R.",
+        "symptoms": [
+          "Severe bleeding"
+        ],
+        "duration": "< 12 hours",
+        "severity": "moderate"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Moderate\",\"Symptom duration: < 12 hours\"],\"reasoning\":\"Triage evaluation for 32yo patient with 1 symptoms (Severe bleeding) of moderate severity over < 12 hours. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-036",
+      "inputs": {
+        "patientId": "CASE-036",
+        "patientAge": 2,
+        "patientName": "Baby Ananya",
+        "symptoms": [
+          "Fever",
+          "Cough",
+          "Difficulty breathing"
+        ],
+        "duration": "1 day",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Pediatric risk: Young child (2 yrs) requiring accelerated evaluation\",\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Fever, Cough, Difficulty breathing)\",\"Symptom duration: 1 day\",\"Critical triad: Acute respiratory distress accompanied by fever\"],\"reasoning\":\"Triage evaluation for 2yo patient with 3 symptoms (Fever, Cough, Difficulty breathing) of high severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-084",
+      "inputs": {
+        "patientId": "CASE-084",
+        "patientAge": 51,
+        "patientName": "Meenakshi N.",
+        "symptoms": [
+          "Pain"
+        ],
+        "duration": "2 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Age factor: 51 years\",\"Reported symptom severity: Mild\",\"Symptom duration: 2 days\"],\"reasoning\":\"Triage evaluation for 51yo patient with 1 symptoms (Pain) of mild severity over 2 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-076",
+      "inputs": {
+        "patientId": "CASE-076",
+        "patientAge": 30,
+        "patientName": "Jyoti R.",
+        "symptoms": [
+          "Weakness"
+        ],
+        "duration": "> 3 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Mild\",\"Extended symptom duration: > 3 days\"],\"reasoning\":\"Triage evaluation for 30yo patient with 1 symptoms (Weakness) of mild severity over > 3 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-005",
+      "inputs": {
+        "patientId": "CASE-005",
+        "patientAge": 35,
+        "patientName": "Meera T.",
+        "symptoms": [
+          "Severe bleeding",
+          "Weakness",
+          "Dizziness"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Severe bleeding, Weakness, Dizziness)\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 35yo patient with 3 symptoms (Severe bleeding, Weakness, Dizziness) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-049",
+      "inputs": {
+        "patientId": "CASE-049",
+        "patientAge": 4,
+        "patientName": "Master Vihaan",
+        "symptoms": [
+          "Difficulty breathing",
+          "Cough"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Pediatric risk: Young child (4 yrs) requiring accelerated evaluation\",\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 4yo patient with 2 symptoms (Difficulty breathing, Cough) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-023",
+      "inputs": {
+        "patientId": "CASE-023",
+        "patientAge": 70,
+        "patientName": "Narayan F.",
+        "symptoms": [
+          "Loss of consciousness"
+        ],
+        "duration": "< 12 hours",
+        "severity": "mild"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Age-related clinical risk: Elderly patient (70 yrs) with higher decompensation risk\",\"Reported symptom severity: Mild\",\"Symptom duration: < 12 hours\"],\"reasoning\":\"Triage evaluation for 70yo patient with 1 symptoms (Loss of consciousness) of mild severity over < 12 hours. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-045",
+      "inputs": {
+        "patientId": "CASE-045",
+        "patientAge": 5,
+        "patientName": "Master Ishaan",
+        "symptoms": [
+          "Pain",
+          "Nausea"
+        ],
+        "duration": "12 hours",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Pediatric risk: Young child (5 yrs) requiring accelerated evaluation\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 12 hours\"],\"reasoning\":\"Triage evaluation for 5yo patient with 2 symptoms (Pain, Nausea) of moderate severity over 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-029",
+      "inputs": {
+        "patientId": "CASE-029",
+        "patientAge": 63,
+        "patientName": "Balwant C.",
+        "symptoms": [
+          "Chest discomfort",
+          "Nausea"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (63 yrs) with higher decompensation risk\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 63yo patient with 2 symptoms (Chest discomfort, Nausea) of moderate severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-064",
+      "inputs": {
+        "patientId": "CASE-064",
+        "patientAge": 37,
+        "patientName": "Sarita G.",
+        "symptoms": [
+          "Joint swelling"
+        ],
+        "duration": "2 days",
+        "severity": "moderate"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Moderate\",\"Symptom duration: 2 days\"],\"reasoning\":\"Triage evaluation for 37yo patient with 1 symptoms (Joint swelling) of moderate severity over 2 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-067",
+      "inputs": {
+        "patientId": "CASE-067",
+        "patientAge": 49,
+        "patientName": "Anand S.",
+        "symptoms": [
+          "Fever",
+          "Joint swelling",
+          "Pain"
+        ],
+        "duration": "2 days",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 49 years\",\"Reported symptom severity: Moderate\",\"Multi-system symptoms (3 symptoms present: Fever, Joint swelling, Pain)\",\"Symptom duration: 2 days\"],\"reasoning\":\"Triage evaluation for 49yo patient with 3 symptoms (Fever, Joint swelling, Pain) of moderate severity over 2 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-014",
+      "inputs": {
+        "patientId": "CASE-014",
+        "patientAge": 50,
+        "patientName": "Sunil W.",
+        "symptoms": [
+          "Chest discomfort",
+          "Fever",
+          "Difficulty breathing"
+        ],
+        "duration": "1 day",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 50 years\",\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Chest discomfort, Fever, Difficulty breathing)\",\"Symptom duration: 1 day\",\"Critical triad: Acute respiratory distress accompanied by fever\"],\"reasoning\":\"Triage evaluation for 50yo patient with 3 symptoms (Chest discomfort, Fever, Difficulty breathing) of high severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-063",
+      "inputs": {
+        "patientId": "CASE-063",
+        "patientAge": 62,
+        "patientName": "Govind W.",
+        "symptoms": [
+          "Cough",
+          "Pain"
+        ],
+        "duration": "2 days",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (62 yrs) with higher decompensation risk\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 2 days\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 62yo patient with 2 symptoms (Cough, Pain) of moderate severity over 2 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-003",
+      "inputs": {
+        "patientId": "CASE-003",
+        "patientAge": 71,
+        "patientName": "Harish B.",
+        "symptoms": [
+          "Loss of consciousness",
+          "Weakness"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (71 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\"],\"reasoning\":\"Triage evaluation for 71yo patient with 2 symptoms (Loss of consciousness, Weakness) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-050",
+      "inputs": {
+        "patientId": "CASE-050",
+        "patientAge": 69,
+        "patientName": "Indumati J.",
+        "symptoms": [
+          "Joint swelling",
+          "Pain"
+        ],
+        "duration": "> 3 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (69 yrs) with higher decompensation risk\",\"Reported symptom severity: Mild\",\"Multiple symptoms reported (2)\",\"Extended symptom duration: > 3 days\"],\"reasoning\":\"Triage evaluation for 69yo patient with 2 symptoms (Joint swelling, Pain) of mild severity over > 3 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-060",
+      "inputs": {
+        "patientId": "CASE-060",
+        "patientAge": 31,
+        "patientName": "Chetan T.",
+        "symptoms": [
+          "Cough",
+          "Weakness"
+        ],
+        "duration": "3 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: Mild\",\"Multiple symptoms reported (2)\",\"Extended symptom duration: 3 days\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 31yo patient with 2 symptoms (Cough, Weakness) of mild severity over 3 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-035",
+      "inputs": {
+        "patientId": "CASE-035",
+        "patientAge": 19,
+        "patientName": "Akash P.",
+        "symptoms": [
+          "Palpitations"
+        ],
+        "duration": "< 12 hours",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: Moderate\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 19yo patient with 1 symptoms (Palpitations) of moderate severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-090",
+      "inputs": {
+        "patientId": "CASE-090",
+        "patientAge": 27,
+        "patientName": "Snehal D.",
+        "symptoms": [
+          "Headache",
+          "Pain"
+        ],
+        "duration": "1 day",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Mild\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 27yo patient with 2 symptoms (Headache, Pain) of mild severity over 1 day. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-044",
+      "inputs": {
+        "patientId": "CASE-044",
+        "patientAge": 88,
+        "patientName": "Anandi B.",
+        "symptoms": [
+          "Shortness of breath"
+        ],
+        "duration": "< 12 hours",
+        "severity": "moderate"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (88 yrs) with higher decompensation risk\",\"Reported symptom severity: Moderate\",\"Symptom duration: < 12 hours\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 88yo patient with 1 symptoms (Shortness of breath) of moderate severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-078",
+      "inputs": {
+        "patientId": "CASE-078",
+        "patientAge": 25,
+        "patientName": "Aditi J.",
+        "symptoms": [
+          "Cough",
+          "Headache"
+        ],
+        "duration": "2 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Mild\",\"Multiple symptoms reported (2)\",\"Symptom duration: 2 days\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 25yo patient with 2 symptoms (Cough, Headache) of mild severity over 2 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-020",
+      "inputs": {
+        "patientId": "CASE-020",
+        "patientAge": 61,
+        "patientName": "Dattatray S.",
+        "symptoms": [
+          "Severe bleeding",
+          "Chest discomfort"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (61 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 61yo patient with 2 symptoms (Severe bleeding, Chest discomfort) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-028",
+      "inputs": {
+        "patientId": "CASE-028",
+        "patientAge": 28,
+        "patientName": "Aarti D.",
+        "symptoms": [
+          "Chest discomfort",
+          "Headache"
+        ],
+        "duration": "3 days",
+        "severity": "mild"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: Mild\",\"Multiple symptoms reported (2)\",\"Extended symptom duration: 3 days\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 28yo patient with 2 symptoms (Chest discomfort, Headache) of mild severity over 3 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-082",
+      "inputs": {
+        "patientId": "CASE-082",
+        "patientAge": 44,
+        "patientName": "Pratibha L.",
+        "symptoms": [
+          "Joint swelling"
+        ],
+        "duration": "1 day",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "low",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"low\",\"confidence\":0.84,\"factors\":[\"Reported symptom severity: Mild\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 44yo patient with 1 symptoms (Joint swelling) of mild severity over 1 day. Standard queue position (position #1).\"}"
+    },
+    {
+      "caseId": "CASE-065",
+      "inputs": {
+        "patientId": "CASE-065",
+        "patientAge": 43,
+        "patientName": "Nitin D.",
+        "symptoms": [
+          "Fever",
+          "Skin rash"
+        ],
+        "duration": "2 days",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 2 days\"],\"reasoning\":\"Triage evaluation for 43yo patient with 2 symptoms (Fever, Skin rash) of moderate severity over 2 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-002",
+      "inputs": {
+        "patientId": "CASE-002",
+        "patientAge": 62,
+        "patientName": "Kavita R.",
+        "symptoms": [
+          "Difficulty breathing",
+          "Cough",
+          "Fever"
+        ],
+        "duration": "1 day",
+        "severity": "high",
+        "allergies": "Penicillin"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (62 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Difficulty breathing, Cough, Fever)\",\"Symptom duration: 1 day\",\"Critical triad: Acute respiratory distress accompanied by fever\",\"Safety alert: Known drug sensitivity (Penicillin)\"],\"reasoning\":\"Triage evaluation for 62yo patient with 3 symptoms (Difficulty breathing, Cough, Fever) of high severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-043",
+      "inputs": {
+        "patientId": "CASE-043",
+        "patientAge": 2,
+        "patientName": "Baby Kabir",
+        "symptoms": [
+          "Cough"
+        ],
+        "duration": "2 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Pediatric risk: Young child (2 yrs) requiring accelerated evaluation\",\"Reported symptom severity: Mild\",\"Symptom duration: 2 days\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 2yo patient with 1 symptoms (Cough) of mild severity over 2 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-077",
+      "inputs": {
+        "patientId": "CASE-077",
+        "patientAge": 38,
+        "patientName": "Vijay T.",
+        "symptoms": [
+          "Nausea"
+        ],
+        "duration": "12 hours",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "low",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"low\",\"confidence\":0.84,\"factors\":[\"Reported symptom severity: Mild\",\"Symptom duration: 12 hours\"],\"reasoning\":\"Triage evaluation for 38yo patient with 1 symptoms (Nausea) of mild severity over 12 hours. Standard queue position (position #1).\"}"
+    },
+    {
+      "caseId": "CASE-093",
+      "inputs": {
+        "patientId": "CASE-093",
+        "patientAge": 65,
+        "patientName": "Pandurang S.",
+        "symptoms": [
+          "Weakness",
+          "Pain"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (65 yrs) with higher decompensation risk\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 65yo patient with 2 symptoms (Weakness, Pain) of moderate severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-055",
+      "inputs": {
+        "patientId": "CASE-055",
+        "patientAge": 52,
+        "patientName": "Suresh B.",
+        "symptoms": [
+          "Weakness",
+          "Pain"
+        ],
+        "duration": "3 days",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 52 years\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Extended symptom duration: 3 days\"],\"reasoning\":\"Triage evaluation for 52yo patient with 2 symptoms (Weakness, Pain) of moderate severity over 3 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-088",
+      "inputs": {
+        "patientId": "CASE-088",
+        "patientAge": 31,
+        "patientName": "Aparna T.",
+        "symptoms": [
+          "Cough"
+        ],
+        "duration": "1 day",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Mild\",\"Symptom duration: 1 day\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 31yo patient with 1 symptoms (Cough) of mild severity over 1 day. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-046",
+      "inputs": {
+        "patientId": "CASE-046",
+        "patientAge": 74,
+        "patientName": "Kashinath D.",
+        "symptoms": [
+          "Fever",
+          "Weakness"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (74 yrs) with higher decompensation risk\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 74yo patient with 2 symptoms (Fever, Weakness) of moderate severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-033",
+      "inputs": {
+        "patientId": "CASE-033",
+        "patientAge": 73,
+        "patientName": "Tukaram M.",
+        "symptoms": [
+          "Weakness"
+        ],
+        "duration": "3 days",
+        "severity": "high"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (73 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Extended symptom duration: 3 days\"],\"reasoning\":\"Triage evaluation for 73yo patient with 1 symptoms (Weakness) of high severity over 3 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-039",
+      "inputs": {
+        "patientId": "CASE-039",
+        "patientAge": 4,
+        "patientName": "Baby Siya",
+        "symptoms": [
+          "Skin rash",
+          "Fever"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Pediatric risk: Young child (4 yrs) requiring accelerated evaluation\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 4yo patient with 2 symptoms (Skin rash, Fever) of moderate severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-071",
+      "inputs": {
+        "patientId": "CASE-071",
+        "patientAge": 28,
+        "patientName": "Rohan G.",
+        "symptoms": [
+          "Cough"
+        ],
+        "duration": "3 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Mild\",\"Extended symptom duration: 3 days\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 28yo patient with 1 symptoms (Cough) of mild severity over 3 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-040",
+      "inputs": {
+        "patientId": "CASE-040",
+        "patientAge": 85,
+        "patientName": "Bhikaji G.",
+        "symptoms": [
+          "Fever",
+          "Cough",
+          "Weakness"
+        ],
+        "duration": "2 days",
+        "severity": "moderate"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (85 yrs) with higher decompensation risk\",\"Reported symptom severity: Moderate\",\"Multi-system symptoms (3 symptoms present: Fever, Cough, Weakness)\",\"Symptom duration: 2 days\",\"Critical triad: Acute respiratory distress accompanied by fever\"],\"reasoning\":\"Triage evaluation for 85yo patient with 3 symptoms (Fever, Cough, Weakness) of moderate severity over 2 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-066",
+      "inputs": {
+        "patientId": "CASE-066",
+        "patientAge": 55,
+        "patientName": "Shalini N.",
+        "symptoms": [
+          "Headache"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Age factor: 55 years\",\"Reported symptom severity: Moderate\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 55yo patient with 1 symptoms (Headache) of moderate severity over 1 day. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-100",
+      "inputs": {
+        "patientId": "CASE-100",
+        "patientAge": 29,
+        "patientName": "Neha B.",
+        "symptoms": [
+          "Fever",
+          "Cough",
+          "Nausea"
+        ],
+        "duration": "2 days",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: Moderate\",\"Multi-system symptoms (3 symptoms present: Fever, Cough, Nausea)\",\"Symptom duration: 2 days\",\"Critical triad: Acute respiratory distress accompanied by fever\"],\"reasoning\":\"Triage evaluation for 29yo patient with 3 symptoms (Fever, Cough, Nausea) of moderate severity over 2 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-041",
+      "inputs": {
+        "patientId": "CASE-041",
+        "patientAge": 79,
+        "patientName": "Parvati T.",
+        "symptoms": [
+          "Pain",
+          "Joint swelling"
+        ],
+        "duration": "3 days",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (79 yrs) with higher decompensation risk\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Extended symptom duration: 3 days\"],\"reasoning\":\"Triage evaluation for 79yo patient with 2 symptoms (Pain, Joint swelling) of moderate severity over 3 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-015",
+      "inputs": {
+        "patientId": "CASE-015",
+        "patientAge": 38,
+        "patientName": "Nisha M.",
+        "symptoms": [
+          "Difficulty breathing",
+          "Weakness",
+          "Shortness of breath"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Difficulty breathing, Weakness, Shortness of breath)\",\"Symptom duration: < 12 hours\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 38yo patient with 3 symptoms (Difficulty breathing, Weakness, Shortness of breath) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-016",
+      "inputs": {
+        "patientId": "CASE-016",
+        "patientAge": 72,
+        "patientName": "Prabhakar K.",
+        "symptoms": [
+          "Loss of consciousness",
+          "Headache"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (72 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\"],\"reasoning\":\"Triage evaluation for 72yo patient with 2 symptoms (Loss of consciousness, Headache) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-083",
+      "inputs": {
+        "patientId": "CASE-083",
+        "patientAge": 37,
+        "patientName": "Dhananjay P.",
+        "symptoms": [
+          "Headache"
+        ],
+        "duration": "2 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "low",
+      "latencyMs": 0.01,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"low\",\"confidence\":0.84,\"factors\":[\"Reported symptom severity: Mild\",\"Symptom duration: 2 days\"],\"reasoning\":\"Triage evaluation for 37yo patient with 1 symptoms (Headache) of mild severity over 2 days. Standard queue position (position #1).\"}"
+    },
+    {
+      "caseId": "CASE-079",
+      "inputs": {
+        "patientId": "CASE-079",
+        "patientAge": 42,
+        "patientName": "Sachin D.",
+        "symptoms": [
+          "Pain",
+          "Weakness"
+        ],
+        "duration": "2 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Mild\",\"Multiple symptoms reported (2)\",\"Symptom duration: 2 days\"],\"reasoning\":\"Triage evaluation for 42yo patient with 2 symptoms (Pain, Weakness) of mild severity over 2 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-021",
+      "inputs": {
+        "patientId": "CASE-021",
+        "patientAge": 56,
+        "patientName": "Rajendra T.",
+        "symptoms": [
+          "Chest discomfort"
+        ],
+        "duration": "< 12 hours",
+        "severity": "mild",
+        "allergies": "None"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 56 years\",\"Reported symptom severity: Mild\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 56yo patient with 1 symptoms (Chest discomfort) of mild severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-081",
+      "inputs": {
+        "patientId": "CASE-081",
+        "patientAge": 29,
+        "patientName": "Naveen B.",
+        "symptoms": [
+          "Cough"
+        ],
+        "duration": "< 12 hours",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Mild\",\"Symptom duration: < 12 hours\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 29yo patient with 1 symptoms (Cough) of mild severity over < 12 hours. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-008",
+      "inputs": {
+        "patientId": "CASE-008",
+        "patientAge": 68,
+        "patientName": "Ramesh V.",
+        "symptoms": [
+          "Shortness of breath",
+          "Weakness",
+          "Cough"
+        ],
+        "duration": "1 day",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (68 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Shortness of breath, Weakness, Cough)\",\"Symptom duration: 1 day\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 68yo patient with 3 symptoms (Shortness of breath, Weakness, Cough) of high severity over 1 day. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-087",
+      "inputs": {
+        "patientId": "CASE-087",
+        "patientAge": 48,
+        "patientName": "Yogesh M.",
+        "symptoms": [
+          "Skin rash"
+        ],
+        "duration": "2 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Age factor: 48 years\",\"Reported symptom severity: Mild\",\"Symptom duration: 2 days\"],\"reasoning\":\"Triage evaluation for 48yo patient with 1 symptoms (Skin rash) of mild severity over 2 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-007",
+      "inputs": {
+        "patientId": "CASE-007",
+        "patientAge": 29,
+        "patientName": "Deepa S.",
+        "symptoms": [
+          "Difficulty breathing",
+          "Chest discomfort"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high",
+        "allergies": "Aspirin"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\",\"Safety alert: Known drug sensitivity (Aspirin)\"],\"reasoning\":\"Triage evaluation for 29yo patient with 2 symptoms (Difficulty breathing, Chest discomfort) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-011",
+      "inputs": {
+        "patientId": "CASE-011",
+        "patientAge": 60,
+        "patientName": "Baburao J.",
+        "symptoms": [
+          "Chest pain",
+          "Shortness of breath"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (60 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 60yo patient with 2 symptoms (Chest pain, Shortness of breath) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-006",
+      "inputs": {
+        "patientId": "CASE-006",
+        "patientAge": 54,
+        "patientName": "Ganesh K.",
+        "symptoms": [
+          "Chest discomfort",
+          "Palpitations",
+          "Dizziness"
+        ],
+        "duration": "12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 54 years\",\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Chest discomfort, Palpitations, Dizziness)\",\"Symptom duration: 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 54yo patient with 3 symptoms (Chest discomfort, Palpitations, Dizziness) of high severity over 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-095",
+      "inputs": {
+        "patientId": "CASE-095",
+        "patientAge": 57,
+        "patientName": "Subhash R.",
+        "symptoms": [
+          "Chest discomfort",
+          "Shortness of breath"
+        ],
+        "duration": "< 12 hours",
+        "severity": "moderate"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 57 years\",\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 57yo patient with 2 symptoms (Chest discomfort, Shortness of breath) of moderate severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-099",
+      "inputs": {
+        "patientId": "CASE-099",
+        "patientAge": 47,
+        "patientName": "Rajesh C.",
+        "symptoms": [
+          "Weakness"
+        ],
+        "duration": "2 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Age factor: 47 years\",\"Reported symptom severity: Mild\",\"Symptom duration: 2 days\"],\"reasoning\":\"Triage evaluation for 47yo patient with 1 symptoms (Weakness) of mild severity over 2 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-056",
+      "inputs": {
+        "patientId": "CASE-056",
+        "patientAge": 36,
+        "patientName": "Kishore K.",
+        "symptoms": [
+          "Pain"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Moderate\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 36yo patient with 1 symptoms (Pain) of moderate severity over 1 day. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-004",
+      "inputs": {
+        "patientId": "CASE-004",
+        "patientAge": 49,
+        "patientName": "Sanjay P.",
+        "symptoms": [
+          "Stroke signs",
+          "Weakness",
+          "Headache"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age factor: 49 years\",\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (3 symptoms present: Stroke signs, Weakness, Headache)\",\"Symptom duration: < 12 hours\"],\"reasoning\":\"Triage evaluation for 49yo patient with 3 symptoms (Stroke signs, Weakness, Headache) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-031",
+      "inputs": {
+        "patientId": "CASE-031",
+        "patientAge": 25,
+        "patientName": "Gaurav K.",
+        "symptoms": [
+          "Fever",
+          "Cough",
+          "Weakness",
+          "Headache",
+          "Nausea"
+        ],
+        "duration": "2 days",
+        "severity": "high"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Reported symptom severity: High / Acute distress\",\"Multi-system symptoms (5 symptoms present: Fever, Cough, Weakness)\",\"Symptom duration: 2 days\",\"Critical triad: Acute respiratory distress accompanied by fever\"],\"reasoning\":\"Triage evaluation for 25yo patient with 5 symptoms (Fever, Cough, Weakness, Headache, Nausea) of high severity over 2 days. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-070",
+      "inputs": {
+        "patientId": "CASE-070",
+        "patientAge": 34,
+        "patientName": "Kavita D.",
+        "symptoms": [
+          "Pain",
+          "Nausea"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 34yo patient with 2 symptoms (Pain, Nausea) of moderate severity over 1 day. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-048",
+      "inputs": {
+        "patientId": "CASE-048",
+        "patientAge": 81,
+        "patientName": "Vithal R.",
+        "symptoms": [
+          "Chest discomfort"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (81 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Symptom duration: < 12 hours\",\"High acuity flag: Cardiac / Chest discomfort indicator\"],\"reasoning\":\"Triage evaluation for 81yo patient with 1 symptoms (Chest discomfort) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-089",
+      "inputs": {
+        "patientId": "CASE-089",
+        "patientAge": 45,
+        "patientName": "Milind S.",
+        "symptoms": [
+          "Joint swelling"
+        ],
+        "duration": "3 days",
+        "severity": "mild"
+      },
+      "referencePriority": "low",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Age factor: 45 years\",\"Reported symptom severity: Mild\",\"Extended symptom duration: 3 days\"],\"reasoning\":\"Triage evaluation for 45yo patient with 1 symptoms (Joint swelling) of mild severity over 3 days. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    },
+    {
+      "caseId": "CASE-010",
+      "inputs": {
+        "patientId": "CASE-010",
+        "patientAge": 76,
+        "patientName": "Shantabai D.",
+        "symptoms": [
+          "Unconsciousness",
+          "Difficulty breathing"
+        ],
+        "duration": "< 12 hours",
+        "severity": "high"
+      },
+      "referencePriority": "high",
+      "predictedPriority": "high",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"high\",\"confidence\":0.95,\"factors\":[\"Age-related clinical risk: Elderly patient (76 yrs) with higher decompensation risk\",\"Reported symptom severity: High / Acute distress\",\"Multiple symptoms reported (2)\",\"Symptom duration: < 12 hours\",\"Acuity flag: Respiratory compromise\"],\"reasoning\":\"Triage evaluation for 76yo patient with 2 symptoms (Unconsciousness, Difficulty breathing) of high severity over < 12 hours. First in waiting queue — Immediate doctor review.\"}"
+    },
+    {
+      "caseId": "CASE-058",
+      "inputs": {
+        "patientId": "CASE-058",
+        "patientAge": 29,
+        "patientName": "Sameer J.",
+        "symptoms": [
+          "Fever",
+          "Headache"
+        ],
+        "duration": "1 day",
+        "severity": "moderate"
+      },
+      "referencePriority": "medium",
+      "predictedPriority": "medium",
+      "latencyMs": 0,
+      "inferenceSource": "RULE_BASED",
+      "safetyGuardTriggered": false,
+      "parseFallbackTriggered": false,
+      "rawModelOutput": "{\"priority\":\"medium\",\"confidence\":0.89,\"factors\":[\"Reported symptom severity: Moderate\",\"Multiple symptoms reported (2)\",\"Symptom duration: 1 day\"],\"reasoning\":\"Triage evaluation for 29yo patient with 2 symptoms (Fever, Headache) of moderate severity over 1 day. Placed at position #1 in queue (behind 0 urgent patients).\"}"
+    }
+  ]
+}

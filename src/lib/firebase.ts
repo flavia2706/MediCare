@@ -8,8 +8,12 @@ import {
 } from 'firebase/firestore';
 import { getFunctions, connectFunctionsEmulator, type Functions } from 'firebase/functions';
 
-const rawApiKey = import.meta.env.VITE_FIREBASE_API_KEY as string | undefined;
-const rawProjectId = import.meta.env.VITE_FIREBASE_PROJECT_ID as string | undefined;
+const env = (typeof import.meta !== 'undefined' && import.meta.env)
+  ? import.meta.env
+  : (process.env as unknown as Record<string, string | undefined>);
+
+const rawApiKey = env?.VITE_FIREBASE_API_KEY as string | undefined;
+const rawProjectId = env?.VITE_FIREBASE_PROJECT_ID as string | undefined;
 
 export const isFirebaseConfigured = Boolean(
   rawApiKey &&
@@ -21,11 +25,11 @@ export const isFirebaseConfigured = Boolean(
 // Fallback configuration prevents fatal initialization crashes when .env is not yet populated
 const firebaseConfig = {
   apiKey: rawApiKey || 'AIzaSyDemoFallbackKeyForClientInit00000',
-  authDomain: (import.meta.env.VITE_FIREBASE_AUTH_DOMAIN as string) || (rawProjectId ? `${rawProjectId}.firebaseapp.com` : 'healthcare-98f5f.firebaseapp.com'),
+  authDomain: (env?.VITE_FIREBASE_AUTH_DOMAIN as string) || (rawProjectId ? `${rawProjectId}.firebaseapp.com` : 'healthcare-98f5f.firebaseapp.com'),
   projectId: rawProjectId || 'healthcare-98f5f',
-  storageBucket: (import.meta.env.VITE_FIREBASE_STORAGE_BUCKET as string) || (rawProjectId ? `${rawProjectId}.appspot.com` : 'healthcare-98f5f.appspot.com'),
-  messagingSenderId: (import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID as string) || '123456789012',
-  appId: (import.meta.env.VITE_FIREBASE_APP_ID as string) || '1:123456789012:web:demoappfallback00',
+  storageBucket: (env?.VITE_FIREBASE_STORAGE_BUCKET as string) || (rawProjectId ? `${rawProjectId}.appspot.com` : 'healthcare-98f5f.appspot.com'),
+  messagingSenderId: (env?.VITE_FIREBASE_MESSAGING_SENDER_ID as string) || '123456789012',
+  appId: (env?.VITE_FIREBASE_APP_ID as string) || '1:123456789012:web:demoappfallback00',
 };
 
 if (!isFirebaseConfigured) {
@@ -51,7 +55,7 @@ enableMultiTabIndexedDbPersistence(db).catch((err) => {
 });
 
 // Connect to emulators in development if requested
-if (import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === 'true') {
+if (env?.DEV && env?.VITE_USE_EMULATORS === 'true') {
   try {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
     connectFirestoreEmulator(db, '127.0.0.1', 8080);
@@ -61,4 +65,3 @@ if (import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === 'true') {
     console.warn('[Firebase] Emulator connection skipped or already initialized:', err);
   }
 }
-

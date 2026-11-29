@@ -41,7 +41,7 @@ export interface PriorityAssessmentRequest {
 
 // ─── Clinical Red-Flag Indicators ─────────────────────────────────────────────
 
-const RED_FLAG_SYMPTOMS = [
+export const RED_FLAG_SYMPTOMS = [
   'chest pain',
   'chest discomfort',
   'difficulty breathing',
@@ -68,7 +68,7 @@ const PRIORITY_ORDER: Record<'low' | 'medium' | 'high', number> = {
  * the heuristic triage rules flag high acuity. An AI model must only be permitted
  * to confirm or escalate urgency, never downgrade a patient in acute distress.
  */
-function applySafetyAcuityGuard(
+export function applySafetyAcuityGuard(
   aiPriority: 'high' | 'medium' | 'low',
   rulePriority: 'high' | 'medium' | 'low',
   symptoms: string[],
@@ -95,7 +95,7 @@ function applySafetyAcuityGuard(
  * On-device Gemini Nano may return markdown-wrapped JSON or supplementary text.
  * This parser strips code fences and locates the outer JSON object cleanly.
  */
-function cleanAndParseJSON(text: string): {
+export function cleanAndParseJSON(text: string): {
   suggestedPriority?: 'high' | 'medium' | 'low';
   confidence?: number;
   reasoningSummary?: string;
@@ -300,33 +300,17 @@ export async function requestPriorityAssessment(
       // Reuse the shared triage model singleton from hybridAIService.ts
       const model = getTriageModel();
 
-      const prompt = `You are an expert clinical triage assistant supporting medical staff at a Primary Health Center (PHC).
-Evaluate the following patient's clinical acuity, considering age, symptoms, duration, severity, and the current waiting queue line.
-
-Patient Profile:
+      const prompt = `Patient:
 - Name: ${request.patientName || 'Patient'}
-- Age: ${request.patientAge} years
+- Age: ${request.patientAge} yrs
 - Symptoms: ${request.symptoms.join(', ')}
 - Duration: ${request.duration}
-- Self-Reported Severity: ${request.severity}
-${request.allergies ? `- Known Allergies: ${request.allergies}` : ''}
+- Severity: ${request.severity}
+${request.allergies ? `- Allergies: ${request.allergies}` : ''}
+${waitingQueue.length > 0 ? `- Waiting Queue: ${waitingQueue.length} patient(s)` : ''}
 
-Current Waiting Line Context:
-- Total Patients in Queue: ${waitingQueue.length}
-${waitingQueue.map((q, i) => `  ${i + 1}. ${q.patientName} (Priority: ${q.priority.toUpperCase()}, Waiting since: ${q.arrivalTime})`).join('\n')}
-
-Triage Rules & Prioritization Logic:
-- "high": High risk / acute distress, elderly with respiratory/chest complaints, unstable vitals, requires immediate consultation ahead of routine patients.
-- "medium": Moderate complaints, stable condition, prompt consultation required.
-- "low": Mild/chronic complaints, routine queue order.
-
-Return ONLY a valid JSON object with this exact structure:
-{
-  "suggestedPriority": "high" | "medium" | "low",
-  "confidence": number,
-  "reasoningSummary": string,
-  "riskFactors": string[]
-}`;
+Evaluate clinical acuity and return ONLY a JSON object:
+{"suggestedPriority": "high" | "medium" | "low", "confidence": number, "reasoningSummary": string, "riskFactors": string[]}`;
 
       const result = await model.generateContent(prompt);
       const response = result.response;

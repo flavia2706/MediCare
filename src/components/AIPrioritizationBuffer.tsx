@@ -50,22 +50,22 @@ export default function AIPrioritizationBuffer({
   useEffect(() => {
     const t1 = setTimeout(() => {
       setStep(1);
-      setProgress(45);
-    }, 450);
+      setProgress(50);
+    }, 180);
 
     const t2 = setTimeout(() => {
       setStep(2);
-      setProgress(78);
-    }, 950);
+      setProgress(85);
+    }, 400);
 
     const t3 = setTimeout(() => {
       setStep(3);
       setProgress(100);
-    }, 1450);
+    }, 650);
 
     const t4 = setTimeout(() => {
       onComplete();
-    }, 2000);
+    }, 900);
 
     return () => {
       clearTimeout(t1);

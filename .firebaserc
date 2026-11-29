@@ -1,6 +1,6 @@
 {
   "projects": {
-    "default": "healthcare-98f5f"
+    "default": "mediguide-hybrid"
   },
   "targets": {},
   "etags": {}

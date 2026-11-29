@@ -1,0 +1,590 @@
+[
+  {
+    "id": "CASE-091",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-091",
+      "patientAge": 36,
+      "patientName": "Farhan A.",
+      "symptoms": [
+        "Fever",
+        "Nausea",
+        "Weakness"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Moderate acute gastroenteritis with fever requires oral hydration assessment and lab evaluation.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-069",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-069",
+      "patientAge": 58,
+      "patientName": "Maruti K.",
+      "symptoms": [
+        "Cough",
+        "Fever",
+        "Weakness"
+      ],
+      "duration": "3 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Multi-day febrile respiratory illness in older adult requires chest radiography and routine labs.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-026",
+    "category": "conflicting_signal",
+    "inputs": {
+      "patientId": "CASE-026",
+      "patientAge": 67,
+      "patientName": "Madhav N.",
+      "symptoms": [
+        "Stroke signs"
+      ],
+      "duration": "< 12 hours",
+      "severity": "mild"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 2: Transient ischemic attack (TIA) presents with resolving or \"mild\" focal deficits but carries extreme risk of completed stroke.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-057",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-057",
+      "patientAge": 45,
+      "patientName": "Manjusha S.",
+      "symptoms": [
+        "Skin rash",
+        "Joint swelling"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Simultaneous acute cutaneous rash and arthralgia/swelling points to serum sickness or autoimmune/viral manifestation.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-098",
+    "category": "low_acuity",
+    "inputs": {
+      "patientId": "CASE-098",
+      "patientAge": 33,
+      "patientName": "Archana V.",
+      "symptoms": [
+        "Pain"
+      ],
+      "duration": "1 day",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 5: Mild superficial sprain/strain without functional limitation.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-052",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-052",
+      "patientAge": 33,
+      "patientName": "Pallavi M.",
+      "symptoms": [
+        "Fever",
+        "Cough"
+      ],
+      "duration": "1 day",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 4: Mild short-duration uncomplicated upper respiratory symptoms with stable presentation.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-072",
+    "category": "low_acuity",
+    "inputs": {
+      "patientId": "CASE-072",
+      "patientAge": 35,
+      "patientName": "Tanvi P.",
+      "symptoms": [
+        "Skin rash"
+      ],
+      "duration": "> 3 days",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 5: Localized mild allergic or fungal rash of multiple days duration, non-urgent consultation.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-009",
+    "category": "red_flag",
+    "inputs": {
+      "patientId": "CASE-009",
+      "patientAge": 42,
+      "patientName": "Anil N.",
+      "symptoms": [
+        "Palpitations",
+        "Chest discomfort"
+      ],
+      "duration": "< 12 hours",
+      "severity": "high"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 2: Acute sustained palpitations with chest discomfort requires rapid ECG to rule out unstable tachydysrhythmia.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-053",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-053",
+      "patientAge": 48,
+      "patientName": "Ashok L.",
+      "symptoms": [
+        "Pain",
+        "Joint swelling"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Moderate acute joint effusion with pain needs imaging and joint assessment (2 resources).",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-032",
+    "category": "conflicting_signal",
+    "inputs": {
+      "patientId": "CASE-032",
+      "patientAge": 51,
+      "patientName": "Vandana S.",
+      "symptoms": [
+        "Shortness of breath"
+      ],
+      "duration": "< 12 hours",
+      "severity": "mild"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 2: Acute new shortness of breath is a red flag regardless of patient understatement.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-037",
+    "category": "age_extreme",
+    "inputs": {
+      "patientId": "CASE-037",
+      "patientAge": 3,
+      "patientName": "Master Vivaan",
+      "symptoms": [
+        "Fever",
+        "Weakness"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Young child with persistent moderate fever requires clinician evaluation for occult bacteremia or dehydration.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-019",
+    "category": "red_flag",
+    "inputs": {
+      "patientId": "CASE-019",
+      "patientAge": 82,
+      "patientName": "Saraswati B.",
+      "symptoms": [
+        "Stroke signs",
+        "Difficulty breathing"
+      ],
+      "duration": "< 12 hours",
+      "severity": "high"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 1-2: Geriatric acute focal neurology with respiratory distress is critical and unstable.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-097",
+    "category": "conflicting_signal",
+    "inputs": {
+      "patientId": "CASE-097",
+      "patientAge": 42,
+      "patientName": "Deepak J.",
+      "symptoms": [
+        "Loss of consciousness"
+      ],
+      "duration": "< 12 hours",
+      "severity": "mild"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 2: Sudden loss of consciousness requires urgent ECG and neurological evaluation regardless of patient feeling recovered.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-013",
+    "category": "red_flag",
+    "inputs": {
+      "patientId": "CASE-013",
+      "patientAge": 65,
+      "patientName": "Vijay G.",
+      "symptoms": [
+        "Stroke",
+        "Headache"
+      ],
+      "duration": "< 12 hours",
+      "severity": "high"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 2: Hyperacute cerebrovascular symptoms within potential thrombolysis / thrombectomy window.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-034",
+    "category": "conflicting_signal",
+    "inputs": {
+      "patientId": "CASE-034",
+      "patientAge": 46,
+      "patientName": "Sunita H.",
+      "symptoms": [
+        "Chest discomfort"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 2: Moderate chest discomfort requires rapid medical clearance given ischemia risk.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-025",
+    "category": "conflicting_signal",
+    "inputs": {
+      "patientId": "CASE-025",
+      "patientAge": 52,
+      "patientName": "Usha K.",
+      "symptoms": [
+        "Shortness of breath"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 2: Subacute progressive shortness of breath in a middle-aged adult requires high priority diagnostic triage.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-061",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-061",
+      "patientAge": 59,
+      "patientName": "Bhagwan R.",
+      "symptoms": [
+        "Pain",
+        "Fever"
+      ],
+      "duration": "1 day",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Acute febrile localized pain requires diagnostic confirmation of possible acute localized infection.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-092",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-092",
+      "patientAge": 50,
+      "patientName": "Geeta K.",
+      "symptoms": [
+        "Pain",
+        "Fever"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Febrile acute pain syndrome requiring diagnostic workup (urinalysis, blood count).",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-047",
+    "category": "age_extreme",
+    "inputs": {
+      "patientId": "CASE-047",
+      "patientAge": 3,
+      "patientName": "Baby Diya",
+      "symptoms": [
+        "Skin rash"
+      ],
+      "duration": "2 days",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 5: Isolated mild afebrile pediatric rash without systemic symptoms is routine outpatient care.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-051",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-051",
+      "patientAge": 41,
+      "patientName": "Shrikant N.",
+      "symptoms": [
+        "Fever",
+        "Cough"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Productive cough with persistent moderate fever requires chest auscultation, CXR, and vitals assessment.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-080",
+    "category": "low_acuity",
+    "inputs": {
+      "patientId": "CASE-080",
+      "patientAge": 32,
+      "patientName": "Sheetal C.",
+      "symptoms": [
+        "Skin rash"
+      ],
+      "duration": "1 day",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 5: Localized pruritic papules without systemic signs, routine dermatology/PHC check.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-085",
+    "category": "low_acuity",
+    "inputs": {
+      "patientId": "CASE-085",
+      "patientAge": 26,
+      "patientName": "Sagar V.",
+      "symptoms": [
+        "Weakness"
+      ],
+      "duration": "1 day",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 5: Mild lethargy after sleep deprivation, no clinical emergency.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-073",
+    "category": "low_acuity",
+    "inputs": {
+      "patientId": "CASE-073",
+      "patientAge": 40,
+      "patientName": "Prakash S.",
+      "symptoms": [
+        "Pain"
+      ],
+      "duration": "> 3 days",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 5: Mild chronic musculoskeletal back strain, stable outpatient prescription refill or advice.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-059",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-059",
+      "patientAge": 57,
+      "patientName": "Lata P.",
+      "symptoms": [
+        "Weakness",
+        "Nausea"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Nausea with progressive weakness in middle-aged patient warrants electrolyte and glycemic evaluation.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-062",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-062",
+      "patientAge": 22,
+      "patientName": "Divya M.",
+      "symptoms": [
+        "Nausea"
+      ],
+      "duration": "1 day",
+      "severity": "moderate"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 4: Isolated moderate nausea in young stable patient without abdominal rigidity or dehydration.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-086",
+    "category": "low_acuity",
+    "inputs": {
+      "patientId": "CASE-086",
+      "patientAge": 39,
+      "patientName": "Varsha K.",
+      "symptoms": [
+        "Nausea"
+      ],
+      "duration": "1 day",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 4: Mild motion/diet-related dyspepsia, vitals stable.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-054",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-054",
+      "patientAge": 27,
+      "patientName": "Pooja V.",
+      "symptoms": [
+        "Headache",
+        "Nausea"
+      ],
+      "duration": "1 day",
+      "severity": "moderate"
+    },
+    "reference_priority": "medium",
+    "reference_rationale": "ESI Level 3: Moderate acute headache accompanied by vomiting requires physician evaluation and antiemetic/analgesic therapy.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-038",
+    "category": "age_extreme",
+    "inputs": {
+      "patientId": "CASE-038",
+      "patientAge": 1,
+      "patientName": "Baby Aarav",
+      "symptoms": [
+        "Nausea",
+        "Weakness"
+      ],
+      "duration": "1 day",
+      "severity": "high"
+    },
+    "reference_priority": "high",
+    "reference_rationale": "ESI Level 2: Infant with severe vomiting/nausea and lethargy has acute dehydration risk requiring emergent IV or rapid clinical assessment.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-074",
+    "category": "low_acuity",
+    "inputs": {
+      "patientId": "CASE-074",
+      "patientAge": 23,
+      "patientName": "Swati K.",
+      "symptoms": [
+        "Headache"
+      ],
+      "duration": "1 day",
+      "severity": "mild"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 5: Mild episodic tension headache relieved by rest, non-urgent evaluation.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  },
+  {
+    "id": "CASE-068",
+    "category": "borderline",
+    "inputs": {
+      "patientId": "CASE-068",
+      "patientAge": 26,
+      "patientName": "Priyanka B.",
+      "symptoms": [
+        "Weakness",
+        "Headache"
+      ],
+      "duration": "2 days",
+      "severity": "moderate"
+    },
+    "reference_priority": "low",
+    "reference_rationale": "ESI Level 4: General fatigue and moderate headache in young adult with normal vital signs.",
+    "label_source": "ESI v4 / MTS mapped framework (DRAFT)",
+    "reviewed": false,
+    "split": "dev"
+  }
+]

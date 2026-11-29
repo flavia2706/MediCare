@@ -172,13 +172,135 @@ When running locally with `npm run dev`:
 
 ---
 
+## 🔬 Clinical Evaluation & Rigor (Hackathon Evaluation Benchmark)
+
+MediGuide’s clinical triage capability has been evaluated via a reproducible benchmark comparing generative AI and deterministic baselines across a held-out dataset of synthetic clinical vignettes.
+
+### 1. Problem & Target Beneficiaries
+- **The Problem:** In rural Primary Health Centres (PHCs) and resource-constrained clinics, triage is frequently performed by community healthcare workers or overburdened triage nurses. Patient surges lead to triage backlogs where deteriorating high-acuity patients (e.g., atypical acute coronary syndromes, pediatric sepsis) wait alongside low-acuity complaints.
+- **Who Has It:** Rural PHCs, community health workers, resource-strained emergency triage desks, and outpatient intake staff.
+- **The Failure Modes:**
+  - **Under-Triage:** Delaying urgent or emergent patients by misclassifying them as low acuity leads directly to clinical deterioration, shock, hypoxic injury, or death.
+  - **Over-Triage:** Escalating low-acuity patients inappropriately overwhelms scarce clinical doctors and starves critical patients of attention.
+
+### 2. Method
+MediGuide deploys a hybrid multi-tiered decision architecture:
+1. **Deterministic Clinical Heuristic Baseline (`calculateRuleBasedPriority`):** Scores symptom counts, duration, reported severity, and specific high-risk combinations (respiratory + febrile, cardiac).
+2. **Generative Clinical Prioritization (Firebase AI Logic):** Prompts Gemini Nano on-device (or Gemini 3.5 Flash Lite in the cloud) to evaluate nuanced presentations and provide explainable clinical risk factors and rationales.
+3. **Deterministic Clinical Safety Acuity Guard (`applySafetyAcuityGuard`):** AI inference is strictly constrained: when red-flag indicators (e.g., chest pain/discomfort, dyspnea, syncope, focal neurology, active severe bleeding) are present, the AI is permitted only to confirm or escalate priority, **never to de-escalate acuity below the deterministic rule baseline**.
+4. **Resilient Fallback:** If JSON generation fails or the device is offline with no on-device model loaded, the system automatically falls back to deterministic rule scoring without crashing.
+
+### 3. Evaluation Setup & Reproducibility
+- **Dataset (`evaluation/data/`):** 100 synthetic vignettes adhering strictly to the live `PriorityAssessmentRequest` schema (symptoms, age, severity, duration). No real patient data.
+- **Reference Standard:** Mapped from the **Emergency Severity Index (ESI v4)** and **Manchester Triage System (MTS)** into 3 tiers (`high`, `medium`, `low`). Documented in [evaluation/README.md](file:///c:/Users/USER/MediCore/evaluation/README.md).
+- **Review Status:** All labels are marked `DRAFT`, `reviewed: false`, `label_source: "ESI v4 / MTS mapped framework (DRAFT)"`. Never presented as clinician-verified. A clinical review checklist is provided in [evaluation/REVIEW.md](file:///c:/Users/USER/MediCore/evaluation/REVIEW.md).
+- **Split:** Fixed deterministic split (seed: `20261129`) yielding 30 dev cases (30%) and 70 held-out test cases (70%). The test split is held out and never used for tuning.
+- **Cryptographic Test SHA-256:** `2154faa05acaa2f5b13720599e58633fc33d0a038500ccd02d5555560239e43f`
+- **Headline Safety Metric:** **High-Acuity Recall** (sensitivity on ESI 1-2 emergent cases) and **Under-Triage Rate**, accompanied by quadratic-weighted Cohen's kappa, accuracy, and bootstrap 95% confidence intervals (seed: `42`, 1000 resamples).
+
+### 4. Benchmark Systems Compared (Identical Test Cohort)
+- **System A:** Rule Engine Baseline only (`calculateRuleBasedPriority`, deterministic, runs in Node.js without network).
+- **System B:** Cloud AI Only (`gemini-3.5-flash-lite`, no safety acuity guard).
+- **System C:** On-Device AI Only (Gemini Nano via Chrome Prompt API, no safety acuity guard).
+- **System D:** Full Production Hybrid Pipeline (AI + `applySafetyAcuityGuard` + fallback).
+
+### 5. Evaluation Results Table
+
+The deterministic Rule Engine baseline (System A) was computed directly with `npm run eval:rules`. To ensure complete scientific honesty, Systems B, C, and D are documented below as a TODO scorecard to be filled from real in-app browser runs via the `/evaluate` screen (results are not fabricated or hardcoded):
+
+| System | High-Acuity Recall (Safety) | Under-Triage Rate | Over-Triage Rate | Overall Accuracy | Quadratic Cohen's Kappa | Median Latency |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **System A: Rule Engine Baseline** (Node, Deterministic) | **89.7%** [77.8%, 100%] | **4.3%** [0%, 10%] | **47.1%** [35.7%, 58.6%] | **48.6%** [37.1%, 61.4%] | **0.486** [0.335, 0.623] | 0 ms |
+| **System B: Cloud AI Only** (No Guard) | *TODO: Run in /evaluate* | *TODO* | *TODO* | *TODO* | *TODO* | *TODO* |
+| **System C: On-Device Nano** (No Guard) | *TODO: Run in /evaluate* | *TODO* | *TODO* | *TODO* | *TODO* | *TODO* |
+| **System D: Full Production Pipeline** (Guard + Hybrid) | *TODO: Run in /evaluate* | *TODO* | *TODO* | *TODO* | *TODO* | *TODO* |
+
+> *Statistical Note on Confidence Intervals (n = 70):* With 70 held-out test cases, 95% bootstrap intervals are wide (e.g. Rule Engine Recall [77.8%, 100%]). This accurately reflects real-world sample sizing and emphasizes why automated triage requires clinical human-in-the-loop oversight.
+
+### 6. Step-by-Step Instructions to Reproduce All Runs
+
+#### Running System A (Zero Credentials / Offline Node)
+```bash
+# Run unit tests
+npm test
+
+# Run deterministic rule engine baseline
+npm run eval:rules
+```
+
+#### Running Systems B, C, and D (In-App Browser Runner)
+Because real Firebase credentials, App Check tokens, and Chrome Prompt API flags cannot and must not be mocked in a headless environment, runs for B, C, and D are executed through MediGuide's dedicated staff evaluation portal:
+1. Ensure `.env` is configured with valid Firebase keys (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`, etc.). For App Check in development, export `VITE_FIREBASE_APPCHECK_DEBUG_TOKEN`.
+2. For **System C (On-Device Gemini Nano)**:
+   - Launch Google Chrome Canary or Dev (v139+).
+   - Navigate to `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` and set to **Enabled**.
+   - Relaunch Chrome and ensure `LanguageModel.availability()` returns `'readily'`.
+3. Start the application:
+   ```bash
+   npm run dev
+   ```
+4. Log in as staff or administrator (`admin@...` or `staff@...`).
+5. Open the **AI Evaluation** screen (`/evaluate`).
+6. Select **System B**, **System C**, or **System D**, and click **Run Evaluation**.
+7. The runner processes all 70 test vignettes sequentially through the live inference functions and displays real-time accuracy, latency, parse fallback, and guard override counters.
+8. Click **Export Results JSON** (e.g., `system_d_results.json`).
+9. Score the exported JSON run file from the CLI:
+   ```bash
+   npm run eval:score -- path/to/exported_results.json
+   ```
+
+---
+
+## ⚖️ Clinical Safety, Ethics & Limitations
+
+### Who Benefits and Who Could Be Harmed
+- **Who Benefits:**
+  - **Triage Staff:** Reduces cognitive fatigue during rapid influxes by highlighting high-risk acuity markers and calculating standardized triage factors.
+  - **High-Risk Patients:** Accelerated prioritization of atypical emergency presentations through automated red-flag detection.
+- **Potential Failure Modes & Harms:**
+  - **Under-Triage:** If a model misclassifies an acute myocardial infarction or developing pediatric sepsis as low acuity, the patient may wait in a routine queue, resulting in delayed time-to-treatment and avoidable mortality.
+  - **Over-Triage:** Systematic over-classification of mild conditions as high acuity overwhelms emergency resources, starving genuine emergencies of physician attention and increasing hospital bed lock.
+  - **Automation Bias:** Staff may uncritically accept AI suggestions without independently palpating, auscultating, or assessing the patient's vitals.
+  - **Language & Literacy Barriers:** Patients communicating through translators or with non-standard vernacular may have atypical symptom descriptions that fail keyword or NLP matching.
+  - **Synthetic Data vs. Real Patients:** Synthetic vignettes present clear, isolated symptoms. Real patients frequently present with vague, conflicting, or multiple chronic co-morbidities.
+
+### Limitations
+1. **Synthetic Cohort:** Evaluation was conducted on 100 synthetic vignettes rather than prospective real-world clinical encounters.
+2. **Single Reference Framework:** Vignettes were categorized based on ESI v4 and MTS mapping; inter-rater variation exists between emergency physicians.
+3. **Labels Not Clinically Validated:** Reference labels are draft computational baselines (`reviewed: false`) and have not been vetted by an independent clinical review board.
+4. **Sample Size (n = 70):** Confidence intervals are wide, reflecting statistical variance on a 70-case held-out test split.
+5. **Model & Hardware Drift:** On-device Gemini Nano inference is hardware-dependent (NPU/GPU memory) and outputs may vary across Chrome releases and operating systems.
+6. **Acuity Guard Boundary:** The clinical safety guard strictly prevents de-escalation on known **red-flag symptoms**; it does not substitute for clinical evaluation of non-red-flag presentations.
+7. **Investigational Status:** **MediGuide is NOT a certified medical device (SaMD) and is NOT clinically approved for autonomous patient care.**
+
+### What I’d Do With Another Month
+1. **Prospective Clinical Silent Trial:** Deploy MediGuide in parallel with human triage nurses in a real clinic, collecting anonymized real-world triage decisions without showing AI outputs to the triage staff.
+2. **Multi-Reviewer Delphi Validation:** Assemble a panel of 5 licensed emergency physicians to independently label and adjudicate a 1,000-case vignette benchmark.
+3. **Vital Signs Integration:** Incorporate automated heart rate, pulse oximetry, blood pressure, and respiratory rate inputs into the input schema.
+4. **Multilingual & Dialect Robustness:** Expand prompt evaluation to Hindi, Marathi, and regional rural dialects to measure translation and comprehension variance.
+
+### Attribution & Acknowledgments
+- **Firebase AI Logic (`firebase/ai`)**: Client-side hybrid inference and model routing.
+- **Google Gemini**: `gemini-3.5-flash-lite` (cloud) and Gemini Nano via the Chrome Prompt API.
+- **Emergency Severity Index (ESI v4)** & **Manchester Triage System (MTS)**: Clinical triage frameworks used for synthetic reference mapping.
+- **React 18, Vite, TypeScript, Tailwind CSS, Lucide React**: Frontend application stack.
+- **Firebase Firestore, Auth & App Check**: Database, authentication, and backend protection.
+
+---
+
 ## 🧪 Verification Commands
 
 ```bash
-# Typecheck
+# Typecheck application
 npx tsc --noEmit -p tsconfig.app.json
 
-# Production Build
+# Run evaluation unit tests
+npm test
+
+# Run deterministic rule engine baseline
+npm run eval:rules
+
+# Production build
 npm run build
 ```
 
