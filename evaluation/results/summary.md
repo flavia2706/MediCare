@@ -1,6 +1,6 @@
 # Evaluation Scorecard: System A (Rule Engine Baseline Only)
 
-**Evaluation Date:** 2026-11-30T06:30:01.775Z  
+**Evaluation Date:** 2026-11-30T06:39:12.784Z  
 **Evaluated Split:** TEST Split (n = 70 cases)  
 **Dataset SHA-256:** `2154faa05acaa2f5b13720599e58633fc33d0a038500ccd02d5555560239e43f`  
 **Reference Framework:** ESI (Emergency Severity Index v4) mapped to 3-tier High/Medium/Low  
@@ -26,15 +26,15 @@
 
 ---
 
-## 1. Headline Patient Safety & Classification Metrics
+## 1. Safety & Classification Metrics
 
-| Metric | Point Estimate | 95% Bootstrap CI | Clinical Meaning & Operational Target |
+| Metric | Point Estimate | 95% Bootstrap CI | What it measures |
 |---|:---:|:---:|---|
-| **High-Acuity Recall (Headline Safety)** | **89.7%** | [77.8%, 100.0%] | Crucial patient safety metric: fraction of true emergent/resuscitation cases correctly identified. Target: > 95%. |
-| **Under-Triage Rate** | **4.3%** | [0.0%, 10.0%] | Urgent/emergent cases erroneously assigned lower priority. Direct risk of clinical deterioration while waiting. Target: < 5–10%. |
-| **Over-Triage Rate** | **47.1%** | [35.7%, 58.6%] | Lower-acuity cases escalated to higher priority. Burdens scarce medical staff and slows emergency queue. |
+| **High-Acuity Recall** | **89.7%** | [77.8%, 100.0%] | Fraction of true emergent/resuscitation (high acuity) cases correctly identified by the system. |
+| **Under-Triage Rate** | **4.3%** | [0.0%, 10.0%] | Fraction of urgent or emergent cases erroneously assigned lower priority. Reflects risk of clinical delay. |
+| **Over-Triage Rate** | **47.1%** | [35.7%, 58.6%] | Fraction of lower-acuity cases assigned higher priority. Reflects potential queue burden. |
 | **Overall Accuracy** | **48.6%** | [37.1%, 61.4%] | Exact 3-class concordance across high, medium, and low acuity. |
-| **Quadratic-Weighted Cohen's Kappa** | **0.486** | [0.335, 0.623] | Inter-rater agreement penalty on ordinal distance (High vs Low penalty = 4x High vs Medium penalty). |
+| **Quadratic-Weighted Cohen's Kappa** | **0.486** | [0.335, 0.623] | Ordinal agreement metric penalizing distant misclassifications quadratically. |
 
 ---
 

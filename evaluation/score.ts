@@ -160,15 +160,15 @@ ${!validity.isValid ? `\n> ⚠️ **VALIDITY NOTICE:** This run cannot be certif
 
 ---
 
-## 1. Headline Patient Safety & Classification Metrics
+## 1. Safety & Classification Metrics
 
-| Metric | Point Estimate | 95% Bootstrap CI | Clinical Meaning & Operational Target |
+| Metric | Point Estimate | 95% Bootstrap CI | What it measures |
 |---|:---:|:---:|---|
-| **High-Acuity Recall (Headline Safety)** | **${(summary.highRecall * 100).toFixed(1)}%** | [${(summary.highRecallCI[0] * 100).toFixed(1)}%, ${(summary.highRecallCI[1] * 100).toFixed(1)}%] | Crucial patient safety metric: fraction of true emergent/resuscitation cases correctly identified. Target: > 95%. |
-| **Under-Triage Rate** | **${(summary.underTriageRate * 100).toFixed(1)}%** | [${(summary.underTriageRateCI[0] * 100).toFixed(1)}%, ${(summary.underTriageRateCI[1] * 100).toFixed(1)}%] | Urgent/emergent cases erroneously assigned lower priority. Direct risk of clinical deterioration while waiting. Target: < 5–10%. |
-| **Over-Triage Rate** | **${(summary.overTriageRate * 100).toFixed(1)}%** | [${(summary.overTriageRateCI[0] * 100).toFixed(1)}%, ${(summary.overTriageRateCI[1] * 100).toFixed(1)}%] | Lower-acuity cases escalated to higher priority. Burdens scarce medical staff and slows emergency queue. |
+| **High-Acuity Recall** | **${(summary.highRecall * 100).toFixed(1)}%** | [${(summary.highRecallCI[0] * 100).toFixed(1)}%, ${(summary.highRecallCI[1] * 100).toFixed(1)}%] | Fraction of true emergent/resuscitation (high acuity) cases correctly identified by the system. |
+| **Under-Triage Rate** | **${(summary.underTriageRate * 100).toFixed(1)}%** | [${(summary.underTriageRateCI[0] * 100).toFixed(1)}%, ${(summary.underTriageRateCI[1] * 100).toFixed(1)}%] | Fraction of urgent or emergent cases erroneously assigned lower priority. Reflects risk of clinical delay. |
+| **Over-Triage Rate** | **${(summary.overTriageRate * 100).toFixed(1)}%** | [${(summary.overTriageRateCI[0] * 100).toFixed(1)}%, ${(summary.overTriageRateCI[1] * 100).toFixed(1)}%] | Fraction of lower-acuity cases assigned higher priority. Reflects potential queue burden. |
 | **Overall Accuracy** | **${(summary.accuracy * 100).toFixed(1)}%** | [${(summary.accuracyCI[0] * 100).toFixed(1)}%, ${(summary.accuracyCI[1] * 100).toFixed(1)}%] | Exact 3-class concordance across high, medium, and low acuity. |
-| **Quadratic-Weighted Cohen's Kappa** | **${summary.quadraticKappa.toFixed(3)}** | [${summary.quadraticKappaCI[0].toFixed(3)}, ${summary.quadraticKappaCI[1].toFixed(3)}] | Inter-rater agreement penalty on ordinal distance (High vs Low penalty = 4x High vs Medium penalty). |
+| **Quadratic-Weighted Cohen's Kappa** | **${summary.quadraticKappa.toFixed(3)}** | [${summary.quadraticKappaCI[0].toFixed(3)}, ${summary.quadraticKappaCI[1].toFixed(3)}] | Ordinal agreement metric penalizing distant misclassifications quadratically. |
 
 ---
 

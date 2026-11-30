@@ -260,17 +260,46 @@ export function calculateRuleBasedPriority(
 }
 
 /**
- * Executes a clinical priority triage assessment via Firebase AI Logic (`firebase/ai`).
- *
- * Runs PREFER_ON_DEVICE:
- *  - Uses on-device Gemini Nano when initialized and supported in Chrome.
- *  - Automatically falls back to cloud Gemini 2.5 Flash Lite via GoogleAIBackend.
- *  - If offline or unconfigured, falls back to deterministic heuristic triage.
- *  - NEVER throws an unhandled error to the UI.
+ * Builds the standardized triage user prompt from a PriorityAssessmentRequest.
  */
-export async function requestPriorityAssessment(
+export function buildTriageUserPrompt(request: PriorityAssessmentRequest): string {
+  const waitingQueue = request.waitingQueue || [];
+  return `Patient:
+- Name: ${request.patientName || 'Patient'}
+- Age: ${request.patientAge} yrs
+- Symptoms: ${request.symptoms.join(', ')}
+- Duration: ${request.duration}
+- Severity: ${request.severity}
+${request.allergies ? `- Allergies: ${request.allergies}` : ''}
+${waitingQueue.length > 0 ? `- Waiting Queue: ${waitingQueue.length} patient(s)` : ''}
+
+Evaluate clinical acuity and return ONLY a JSON object:
+{"suggestedPriority": "high" | "medium" | "low", "confidence": number, "reasoningSummary": string, "riskFactors": string[]}`;
+}
+
+/**
+ * Result of evaluating priority without saving to Firestore (used by production and evaluation runner).
+ */
+export interface EvaluatedPriorityResult {
+  suggestedPriority: 'high' | 'medium' | 'low';
+  confidence: number;
+  reasoningSummary: string;
+  riskFactors: string[];
+  modelVersion: string;
+  inferenceSource: 'ON_DEVICE' | 'IN_CLOUD' | 'RULE_BASED';
+  sourceUsed: 'ai' | 'rule_fallback';
+  safetyGuardTriggered: boolean;
+  parseFallbackTriggered: boolean;
+  rawResponseText: string;
+}
+
+/**
+ * Core clinical triage evaluation logic. Evaluates priority via Firebase AI Logic (or rule baseline),
+ * enforces safety acuity guard, and tracks diagnostic metadata.
+ */
+export async function evaluatePriorityCore(
   request: PriorityAssessmentRequest,
-): Promise<PriorityAssessment> {
+): Promise<EvaluatedPriorityResult> {
   const waitingQueue = request.waitingQueue || [];
 
   // Always compute rule-based baseline first for safety comparison and instant fallback
@@ -289,46 +318,38 @@ export async function requestPriorityAssessment(
   let riskFactors: string[] = ruleBaseline.factors;
   let modelVersion = 'rule-based-fallback-v1';
   let inferenceSource: 'ON_DEVICE' | 'IN_CLOUD' | 'RULE_BASED' = 'RULE_BASED';
+  let sourceUsed: 'ai' | 'rule_fallback' = 'rule_fallback';
+  let safetyGuardTriggered = false;
+  let parseFallbackTriggered = false;
+  let rawResponseText = '';
 
-  // Only attempt Firebase AI Logic if Firebase is configured
   if (isFirebaseConfigured) {
     try {
-      // Ensure App Check is initialized prior to inference
       initAppCheck();
-
-      // Reuse the shared triage model singleton from hybridAIService.ts
       const model = getTriageModel();
-
-      const prompt = `Patient:
-- Name: ${request.patientName || 'Patient'}
-- Age: ${request.patientAge} yrs
-- Symptoms: ${request.symptoms.join(', ')}
-- Duration: ${request.duration}
-- Severity: ${request.severity}
-${request.allergies ? `- Allergies: ${request.allergies}` : ''}
-${waitingQueue.length > 0 ? `- Waiting Queue: ${waitingQueue.length} patient(s)` : ''}
-
-Evaluate clinical acuity and return ONLY a JSON object:
-{"suggestedPriority": "high" | "medium" | "low", "confidence": number, "reasoningSummary": string, "riskFactors": string[]}`;
+      const prompt = buildTriageUserPrompt(request);
 
       const result = await model.generateContent(prompt);
       const response = result.response;
-      const responseText = response.text();
+      rawResponseText = response.text();
 
-      const parsed = cleanAndParseJSON(responseText);
+      const parsed = cleanAndParseJSON(rawResponseText);
 
       if (parsed && parsed.suggestedPriority) {
-        // Enforce safety acuity guard: AI can never de-escalate red-flag acuity below rule baseline
-        suggestedPriority = applySafetyAcuityGuard(
+        sourceUsed = 'ai';
+        const guardedPriority = applySafetyAcuityGuard(
           parsed.suggestedPriority,
           ruleBaseline.priority,
           request.symptoms,
         );
+        if (guardedPriority !== parsed.suggestedPriority) {
+          safetyGuardTriggered = true;
+        }
+        suggestedPriority = guardedPriority;
         confidence = parsed.confidence ?? 0.94;
         reasoningSummary = parsed.reasoningSummary || ruleBaseline.reasoning;
         riskFactors = parsed.riskFactors && parsed.riskFactors.length > 0 ? parsed.riskFactors : ruleBaseline.factors;
 
-        // Extract actual inference source from SDK metadata
         const rawSource = response.inferenceSource?.toLowerCase();
         if (rawSource === 'on_device' || rawSource === InferenceSource.ON_DEVICE) {
           inferenceSource = 'ON_DEVICE';
@@ -337,35 +358,61 @@ Evaluate clinical acuity and return ONLY a JSON object:
           inferenceSource = 'IN_CLOUD';
           modelVersion = 'gemini-3.5-flash-lite';
         } else {
-          // Unrecognized inference source must not be labelled IN_CLOUD; keep RULE_BASED
           inferenceSource = 'RULE_BASED';
           modelVersion = 'rule-based-fallback-v1';
         }
       } else {
-        console.warn('[Firebase AI Logic] Could not parse AI response as valid JSON; using rule baseline:', responseText);
+        parseFallbackTriggered = true;
+        console.warn('[Firebase AI Logic] Could not parse AI response as valid JSON; using rule baseline:', rawResponseText);
       }
     } catch (err) {
+      parseFallbackTriggered = true;
       console.warn('[Firebase AI Logic] Hybrid triage call failed; safely using clinical rule engine:', err);
-      // Fallback remains the computed ruleBaseline
     }
-  } else {
-    console.info('[Firebase AI Logic] Real Firebase credentials not configured; using deterministic clinical rule engine.');
   }
+
+  return {
+    suggestedPriority,
+    confidence,
+    reasoningSummary,
+    riskFactors,
+    modelVersion,
+    inferenceSource,
+    sourceUsed,
+    safetyGuardTriggered,
+    parseFallbackTriggered,
+    rawResponseText,
+  };
+}
+
+/**
+ * Executes a clinical priority triage assessment via Firebase AI Logic (`firebase/ai`).
+ *
+ * Runs PREFER_ON_DEVICE:
+ *  - Uses on-device Gemini Nano when initialized and supported in Chrome.
+ *  - Automatically falls back to cloud Gemini 2.5 Flash Lite via GoogleAIBackend.
+ *  - If offline or unconfigured, falls back to deterministic heuristic triage.
+ *  - NEVER throws an unhandled error to the UI.
+ */
+export async function requestPriorityAssessment(
+  request: PriorityAssessmentRequest,
+): Promise<PriorityAssessment> {
+  const evaluated = await evaluatePriorityCore(request);
 
   const assessmentData = {
     patientId: request.patientId,
     symptoms: request.symptoms,
     duration: request.duration,
     severity: request.severity,
-    suggestedPriority,
-    confidence,
-    reasoningSummary,
-    riskFactors,
-    modelVersion,
+    suggestedPriority: evaluated.suggestedPriority,
+    confidence: evaluated.confidence,
+    reasoningSummary: evaluated.reasoningSummary,
+    riskFactors: evaluated.riskFactors,
+    modelVersion: evaluated.modelVersion,
     createdAt: new Date().toISOString(),
     createdBy: request.recordedBy || 'PHC-STAFF',
-    finalPriority: suggestedPriority,
-    inferenceSource,
+    finalPriority: evaluated.suggestedPriority,
+    inferenceSource: evaluated.inferenceSource,
   };
 
   try {

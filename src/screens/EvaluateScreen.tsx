@@ -18,14 +18,14 @@ import {
 } from 'lucide-react';
 import { ScreenHeader, StatusBadge } from '@/components/ui';
 import {
-  getTriageModel,
   getEvalCloudTriageModel,
   getEvalOnDeviceTriageModel,
   checkBrowserCompatibility,
 } from '@/lib/hybridAIService';
 import {
   calculateRuleBasedPriority,
-  applySafetyAcuityGuard,
+  buildTriageUserPrompt,
+  evaluatePriorityCore,
   cleanAndParseJSON,
 } from '@/lib/geminiService';
 import testCasesData from '../../evaluation/data/cases.test.json';
@@ -141,15 +141,13 @@ export default function EvaluateScreen({ role }: EvaluateScreenProps) {
       }
     }
 
-    // Select the appropriate dedicated model instance
-    let modelInstance;
+    // Select the appropriate dedicated model instance for B or C
+    let modelInstance: ReturnType<typeof getEvalCloudTriageModel> | undefined;
     try {
       if (selectedSystem === 'system_b') {
         modelInstance = getEvalCloudTriageModel();
       } else if (selectedSystem === 'system_c') {
         modelInstance = getEvalOnDeviceTriageModel();
-      } else {
-        modelInstance = getTriageModel(); // Production PREFER_ON_DEVICE
       }
     } catch (e: unknown) {
       const errStr = e instanceof Error ? e.message : String(e);
@@ -190,17 +188,6 @@ export default function EvaluateScreen({ role }: EvaluateScreenProps) {
       setProgress(Math.round(((step + 1) / targetIndices.length) * 100));
       setStatusMessage(`Evaluating case ${caseIdx + 1} of ${activeCases.length}: ${tc.id}...`);
 
-      const prompt = `Patient:
-- Name: ${tc.inputs.patientName || 'Patient'}
-- Age: ${tc.inputs.patientAge} yrs
-- Symptoms: ${tc.inputs.symptoms.join(', ')}
-- Duration: ${tc.inputs.duration}
-- Severity: ${tc.inputs.severity}
-${tc.inputs.allergies ? `- Allergies: ${tc.inputs.allergies}` : ''}
-
-Evaluate clinical acuity and return ONLY a JSON object:
-{"suggestedPriority": "high" | "medium" | "low", "confidence": number, "reasoningSummary": string, "riskFactors": string[]}`;
-
       const start = performance.now();
       let rawText = '';
       let rawSource: 'ON_DEVICE' | 'IN_CLOUD' | 'RULE_BASED' | 'UNKNOWN' = 'UNKNOWN';
@@ -212,28 +199,41 @@ Evaluate clinical acuity and return ONLY a JSON object:
       let status: 'completed' | 'failed' = 'completed';
 
       try {
-        const responseResult = await modelInstance.generateContent(prompt);
-        const resp = responseResult.response;
-        rawText = resp.text();
-        const sdkSource = resp.inferenceSource?.toLowerCase();
-        if (sdkSource === 'on_device') rawSource = 'ON_DEVICE';
-        else if (sdkSource === 'in_cloud') rawSource = 'IN_CLOUD';
-        else rawSource = 'UNKNOWN';
+        if (selectedSystem === 'system_d') {
+          // System D: Runs the real production triage core pipeline
+          const coreResult = await evaluatePriorityCore(tc.inputs);
+          predicted = coreResult.suggestedPriority;
+          rawSource = coreResult.inferenceSource;
+          sourceUsed = coreResult.sourceUsed;
+          safetyGuardTriggered = coreResult.safetyGuardTriggered;
+          parseFallback = coreResult.parseFallbackTriggered;
+          rawText = coreResult.rawResponseText;
+          status = 'completed';
+        } else {
+          // System B (Cloud Only) or System C (On-Device Only)
+          const prompt = buildTriageUserPrompt(tc.inputs);
+          const responseResult = await modelInstance!.generateContent(prompt);
+          const resp = responseResult.response;
+          rawText = resp.text();
+          const sdkSource = resp.inferenceSource?.toLowerCase();
+          if (sdkSource === 'on_device') rawSource = 'ON_DEVICE';
+          else if (sdkSource === 'in_cloud') rawSource = 'IN_CLOUD';
+          else rawSource = 'UNKNOWN';
 
-        // Strict validity check for System C
-        if (selectedSystem === 'system_c' && rawSource !== 'ON_DEVICE') {
-          throw new Error(`System C requires ON_DEVICE execution, but SDK reported inferenceSource '${rawSource}'. Stopping run.`);
-        }
+          // Strict validity check for System C
+          if (selectedSystem === 'system_c' && rawSource !== 'ON_DEVICE') {
+            throw new Error(`System C requires ON_DEVICE execution, but SDK reported inferenceSource '${rawSource}'. Stopping run.`);
+          }
 
-        const parsed = cleanAndParseJSON(rawText);
+          const parsed = cleanAndParseJSON(rawText);
 
-        if (parsed && parsed.suggestedPriority) {
-          const aiSuggested = parsed.suggestedPriority;
-
-          if (selectedSystem === 'system_b' || selectedSystem === 'system_c') {
-            predicted = aiSuggested;
+          if (parsed && parsed.suggestedPriority) {
+            predicted = parsed.suggestedPriority;
+            sourceUsed = 'ai';
           } else {
-            // System D: Full pipeline with safety guard
+            // Parse failed
+            parseFallback = true;
+            sourceUsed = 'rule_fallback';
             const ruleBaseline = calculateRuleBasedPriority(
               tc.inputs.symptoms,
               tc.inputs.severity,
@@ -241,28 +241,8 @@ Evaluate clinical acuity and return ONLY a JSON object:
               tc.inputs.patientAge,
               tc.inputs.allergies,
             );
-            predicted = applySafetyAcuityGuard(
-              aiSuggested,
-              ruleBaseline.priority,
-              tc.inputs.symptoms,
-            );
-            if (predicted !== aiSuggested) {
-              safetyGuardTriggered = true;
-            }
+            predicted = ruleBaseline.priority;
           }
-          sourceUsed = 'ai';
-        } else {
-          // Parse failed
-          parseFallback = true;
-          sourceUsed = 'rule_fallback';
-          const ruleBaseline = calculateRuleBasedPriority(
-            tc.inputs.symptoms,
-            tc.inputs.severity,
-            tc.inputs.duration,
-            tc.inputs.patientAge,
-            tc.inputs.allergies,
-          );
-          predicted = ruleBaseline.priority;
         }
       } catch (err: unknown) {
         errStr = err instanceof Error ? err.message : String(err);

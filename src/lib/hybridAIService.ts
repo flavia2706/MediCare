@@ -25,6 +25,7 @@ import {
   InferenceMode,
   InferenceSource,
   type GenerativeModel,
+  type OnDeviceParams,
 } from 'firebase/ai';
 import { app, isFirebaseConfigured } from '@/lib/firebase';
 import { initAppCheck } from '@/lib/appCheck';
@@ -167,6 +168,26 @@ export const TRIAGE_SYSTEM_PROMPT =
   'Evaluate patient clinical acuity and output ONLY a valid JSON object matching the requested schema. ' +
   'No prose, no markdown, no code fences, no extra text.';
 
+/** Shared generation configuration for clinical triage across all models */
+export const TRIAGE_CLOUD_MODEL_NAME = 'gemini-3.5-flash-lite';
+export const TRIAGE_GENERATION_CONFIG = {
+  maxOutputTokens: 250,
+  temperature: 0.1,
+  responseMimeType: 'application/json',
+};
+export const TRIAGE_ON_DEVICE_PARAMS: OnDeviceParams = {
+  createOptions: {
+    expectedInputs: [{ type: 'text', languages: ['en'] }],
+    expectedOutputs: [{ type: 'text', languages: ['en'] }],
+    initialPrompts: [
+      {
+        role: 'system',
+        content: [{ type: 'text', value: TRIAGE_SYSTEM_PROMPT }],
+      },
+    ],
+  },
+};
+
 /**
  * Gets or creates the GenerativeModel singleton configured for clinical acuity triage.
  * Cloud fallback model: gemini-3.5-flash-lite with TRIAGE_SYSTEM_PROMPT.
@@ -179,26 +200,11 @@ export function getTriageModel(): GenerativeModel {
   _triageModel = getGenerativeModel(ai, {
     mode: InferenceMode.PREFER_ON_DEVICE,
     inCloudParams: {
-      model: 'gemini-3.5-flash-lite',
+      model: TRIAGE_CLOUD_MODEL_NAME,
       systemInstruction: TRIAGE_SYSTEM_PROMPT,
-      generationConfig: {
-        maxOutputTokens: 250,
-        temperature: 0.1,
-        responseMimeType: 'application/json',
-      },
+      generationConfig: TRIAGE_GENERATION_CONFIG,
     },
-    onDeviceParams: {
-      createOptions: {
-        expectedInputs: [{ type: 'text', languages: ['en'] }],
-        expectedOutputs: [{ type: 'text', languages: ['en'] }],
-        initialPrompts: [
-          {
-            role: 'system',
-            content: [{ type: 'text', value: TRIAGE_SYSTEM_PROMPT }],
-          },
-        ],
-      },
-    },
+    onDeviceParams: TRIAGE_ON_DEVICE_PARAMS,
   });
 
   return _triageModel;
@@ -207,6 +213,7 @@ export function getTriageModel(): GenerativeModel {
 /**
  * Gets or creates dedicated GenerativeModel instance forced ONLY to cloud inference (System B).
  * Uses InferenceMode.ONLY_IN_CLOUD to guarantee cloud execution.
+ * Shares identical cloud parameters, model, and generation config as production.
  */
 export function getEvalCloudTriageModel(): GenerativeModel {
   if (_evalCloudModel) return _evalCloudModel;
@@ -215,13 +222,9 @@ export function getEvalCloudTriageModel(): GenerativeModel {
   _evalCloudModel = getGenerativeModel(ai, {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: {
-      model: 'gemini-3.5-flash-lite',
+      model: TRIAGE_CLOUD_MODEL_NAME,
       systemInstruction: TRIAGE_SYSTEM_PROMPT,
-      generationConfig: {
-        maxOutputTokens: 250,
-        temperature: 0.1,
-        responseMimeType: 'application/json',
-      },
+      generationConfig: TRIAGE_GENERATION_CONFIG,
     },
   });
 
@@ -231,6 +234,7 @@ export function getEvalCloudTriageModel(): GenerativeModel {
 /**
  * Gets or creates dedicated GenerativeModel instance forced ONLY to on-device execution (System C).
  * Uses InferenceMode.ONLY_ON_DEVICE to guarantee local execution.
+ * Shares identical on-device parameters, system prompts, and options as production.
  */
 export function getEvalOnDeviceTriageModel(): GenerativeModel {
   if (_evalOnDeviceModel) return _evalOnDeviceModel;
@@ -238,18 +242,7 @@ export function getEvalOnDeviceTriageModel(): GenerativeModel {
   const ai = getSharedAI();
   _evalOnDeviceModel = getGenerativeModel(ai, {
     mode: InferenceMode.ONLY_ON_DEVICE,
-    onDeviceParams: {
-      createOptions: {
-        expectedInputs: [{ type: 'text', languages: ['en'] }],
-        expectedOutputs: [{ type: 'text', languages: ['en'] }],
-        initialPrompts: [
-          {
-            role: 'system',
-            content: [{ type: 'text', value: TRIAGE_SYSTEM_PROMPT }],
-          },
-        ],
-      },
-    },
+    onDeviceParams: TRIAGE_ON_DEVICE_PARAMS,
   });
 
   return _evalOnDeviceModel;

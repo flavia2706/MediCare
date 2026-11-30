@@ -128,14 +128,15 @@ MediGuide uses a layered hybrid decision architecture designed for clinical safe
 To satisfy clinical research and hackathon evaluation criteria, MediGuide includes a reproducible evaluation suite located in [`evaluation/`](evaluation/).
 
 ### Metric Definitions
-- **High-Acuity Recall (Headline Safety Metric):** The sensitivity of the system on true high-acuity (emergent / ESI 1–2) cases:
+- **High-Acuity Recall:** The sensitivity of the system on true high-acuity (emergent / ESI 1–2) cases:
   $$\text{High-Acuity Recall} = \frac{\text{True High Predicted}}{\text{True High Reference}}$$
-  Target: $> 95\%$. Missed high-acuity cases represent dangerous delays in care.
+  Measures the fraction of true high-acuity presentations correctly identified. Missed high-acuity cases represent potential delays in urgent care.
 - **Under-Triage Rate:** The proportion of total cases where the predicted priority is strictly lower in clinical urgency than the reference priority ($\text{Ref} > \text{Pred}$):
   $$\text{Under-Triage Rate} = \frac{\sum [\text{Acuity}(\text{Ref}) > \text{Acuity}(\text{Pred})]}{N}$$
-  Target: $< 5{-}10\%$.
+  Measures cases where patients would be placed in a queue tier lower than their reference urgency.
 - **Over-Triage Rate:** The proportion of total cases where the predicted priority is strictly higher in clinical urgency than the reference priority ($\text{Ref} < \text{Pred}$):
   $$\text{Over-Triage Rate} = \frac{\sum [\text{Acuity}(\text{Ref}) < \text{Acuity}(\text{Pred})]}{N}$$
+  Measures queue escalation that places additional demand on clinical staff.
 - **Overall Accuracy:** Unweighted 3-class concordance ($\text{Pred} = \text{Ref}$).
 - **Quadratic-Weighted Cohen's Kappa ($\kappa_w$):** Measures inter-rater agreement on the ordinal scale (`high` > `medium` > `low`), penalizing a 2-step disagreement (High vs Low) four times more severely than a 1-step disagreement (High vs Medium):
   $$w_{ij} = \frac{(i - j)^2}{(k - 1)^2} = \frac{(i - j)^2}{4}$$
@@ -203,7 +204,7 @@ The table below reports point estimates and 95% bootstrap confidence intervals a
 <!-- RESULTS_TABLE_END -->
 
 ### Honest Interpretation of Rule Baseline Results
-The deterministic rule engine achieves an acceptable headline safety performance with an **under-triage rate of 4.3%** (3 of 70 cases under-triaged) and **high-acuity recall of 89.7%** (26 of 29 high-acuity cases correctly identified). However, this safety sensitivity comes at the cost of severe **over-triage (47.1%)**, causing overall accuracy to drop to **48.6%**. 
+The deterministic rule engine achieves an **under-triage rate of 4.3%** (3 of 70 cases under-triaged) and **high-acuity recall of 89.7%** (26 of 29 high-acuity cases correctly identified). However, this rule sensitivity is accompanied by an **over-triage rate of 47.1%** (33 of 70 cases escalated), resulting in an overall accuracy of **48.6%** (34 of 70 cases concordant). 
 
 The confusion matrix reveals the root cause:
 ```
