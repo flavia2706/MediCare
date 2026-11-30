@@ -13,7 +13,9 @@
     "test": "tsx --test evaluation/metrics.test.ts",
     "eval:dataset": "tsx evaluation/generateDataset.ts",
     "eval:rules": "tsx evaluation/evalRules.ts",
-    "eval:score": "tsx evaluation/score.ts"
+    "eval:score": "tsx evaluation/score.ts",
+    "eval:verify": "tsx evaluation/verify.ts",
+    "eval:report": "tsx evaluation/report.ts"
   },
   "dependencies": {
     "firebase": "^12.19.0",

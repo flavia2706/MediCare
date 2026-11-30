@@ -108,6 +108,8 @@ const OFFLINE_HEALTH_RESOURCES: Record<string, string> = {
 let _aiInstance: ReturnType<typeof getAI> | null = null;
 let _healthGuideModel: GenerativeModel | null = null;
 let _triageModel: GenerativeModel | null = null;
+let _evalCloudModel: GenerativeModel | null = null;
+let _evalOnDeviceModel: GenerativeModel | null = null;
 let _deviceModelStatus: DeviceModelStatus = 'uninitialized';
 let _deviceModelProgress = 0;
 let _deviceModelError: string | null = null;
@@ -200,6 +202,57 @@ export function getTriageModel(): GenerativeModel {
   });
 
   return _triageModel;
+}
+
+/**
+ * Gets or creates dedicated GenerativeModel instance forced ONLY to cloud inference (System B).
+ * Uses InferenceMode.ONLY_IN_CLOUD to guarantee cloud execution.
+ */
+export function getEvalCloudTriageModel(): GenerativeModel {
+  if (_evalCloudModel) return _evalCloudModel;
+
+  const ai = getSharedAI();
+  _evalCloudModel = getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_IN_CLOUD,
+    inCloudParams: {
+      model: 'gemini-3.5-flash-lite',
+      systemInstruction: TRIAGE_SYSTEM_PROMPT,
+      generationConfig: {
+        maxOutputTokens: 250,
+        temperature: 0.1,
+        responseMimeType: 'application/json',
+      },
+    },
+  });
+
+  return _evalCloudModel;
+}
+
+/**
+ * Gets or creates dedicated GenerativeModel instance forced ONLY to on-device execution (System C).
+ * Uses InferenceMode.ONLY_ON_DEVICE to guarantee local execution.
+ */
+export function getEvalOnDeviceTriageModel(): GenerativeModel {
+  if (_evalOnDeviceModel) return _evalOnDeviceModel;
+
+  const ai = getSharedAI();
+  _evalOnDeviceModel = getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_ON_DEVICE,
+    onDeviceParams: {
+      createOptions: {
+        expectedInputs: [{ type: 'text', languages: ['en'] }],
+        expectedOutputs: [{ type: 'text', languages: ['en'] }],
+        initialPrompts: [
+          {
+            role: 'system',
+            content: [{ type: 'text', value: TRIAGE_SYSTEM_PROMPT }],
+          },
+        ],
+      },
+    },
+  });
+
+  return _evalOnDeviceModel;
 }
 
 /**

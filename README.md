@@ -193,12 +193,14 @@ npm run eval:score -- evaluation/results/system_d_results.json
 
 The table below reports point estimates and 95% bootstrap confidence intervals across the 70 held-out test cases. Only verified numbers from [`evaluation/results/rules_baseline.json`](evaluation/results/rules_baseline.json) are reported; unrun systems remain marked as TODO:
 
+<!-- RESULTS_TABLE_START -->
 | System | High-Acuity Recall (Safety) | Under-Triage Rate | Over-Triage Rate | Overall Accuracy | Quadratic Cohen's Kappa | Median Latency |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **System A: Rule Engine Baseline** (Deterministic Node) | **89.7%** [77.8%, 100.0%] | **4.3%** [0.0%, 10.0%] | **47.1%** [35.7%, 58.6%] | **48.6%** [37.1%, 61.4%] | **0.486** [0.335, 0.623] | 0 ms |
 | **System B: Cloud AI Only** (No Guard) | *TODO: Run in /evaluate* | *TODO* | *TODO* | *TODO* | *TODO* | *TODO* |
 | **System C: On-Device Nano** (No Guard) | *TODO: Run in /evaluate* | *TODO* | *TODO* | *TODO* | *TODO* | *TODO* |
 | **System D: Full Production Pipeline** (Guard + Hybrid) | *TODO: Run in /evaluate* | *TODO* | *TODO* | *TODO* | *TODO* | *TODO* |
+<!-- RESULTS_TABLE_END -->
 
 ### Honest Interpretation of Rule Baseline Results
 The deterministic rule engine achieves an acceptable headline safety performance with an **under-triage rate of 4.3%** (3 of 70 cases under-triaged) and **high-acuity recall of 89.7%** (26 of 29 high-acuity cases correctly identified). However, this safety sensitivity comes at the cost of severe **over-triage (47.1%)**, causing overall accuracy to drop to **48.6%**. 

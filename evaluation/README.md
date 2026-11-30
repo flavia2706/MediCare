@@ -70,18 +70,77 @@ npm run eval:rules
 ```
 This evaluates System A against `evaluation/data/cases.test.json`, computes all metrics with 95% bootstrap confidence intervals, prints a summary table to stdout, and writes `evaluation/results/rules_baseline.json` and `evaluation/results/summary.md`.
 
-### B. Run Cloud / On-Device / Hybrid Evaluation (Systems B, C, D)
-Because Gemini Nano and Firebase AI Logic require a real browser environment with App Check and Chrome Prompt API flags, do not pretend to run them in a headless terminal.
-1. Start the development server: `npm run dev`
-2. Open Chrome (Chrome 139+ with `#prompt-api-for-gemini-nano-multimodal-input` enabled for on-device Nano).
-3. Log in as staff or administrator.
-4. Navigate to the `/evaluate` screen.
-5. Select the target system (**System B**, **System C**, or **System D**).
-6. Click **Run Evaluation**. The runner executes all 70 test cases sequentially through the live inference functions.
-7. Click **Export Results JSON** to save the run file (e.g., `evaluation/results/system_D_run.json`).
-
-### C. Score Any Exported Run File
-To compute all metrics and confidence intervals on exported browser results:
+### B. Verify Dataset Integrity
+Recomputes SHA-256 hashes of test and dev splits and verifies line-ending normalization:
 ```bash
-npm run eval:score -- evaluation/results/system_D_run.json
+npm run eval:verify
 ```
+
+### C. Exact Browser Procedure for Systems B, C, and D
+Generative language models (cloud Gemini and on-device Gemini Nano) require real browser environments with user interactions, Chrome Prompt API capabilities, and App Check protection.
+
+#### Prerequisites & Setup:
+1. **Credentials & App Check Token:**
+   - In `.env`, ensure Firebase credentials (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`, etc.) are configured.
+   - For local development, set `VITE_FIREBASE_APPCHECK_DEBUG_TOKEN=true` to enable Firebase App Check debug authentication.
+2. **On-Device Gemini Nano Setup (System C):**
+   - Use Google Chrome 139+ or Chrome Canary (Desktop).
+   - Go to `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input` and set it to **Enabled**.
+   - Relaunch Chrome.
+   - Verify model download status in Chrome DevTools Console:
+     ```javascript
+     await LanguageModel.availability() // Must return "readily"
+     ```
+   - If it returns `"after-download"`, initialize download via the on-device model card or wait for Chrome component download to complete.
+3. **Start Development Server:**
+   ```bash
+   npm run dev
+   ```
+4. **Log In to Evaluation Portal:**
+   - Navigate to `http://localhost:5173`.
+   - Log in with any staff or admin demo account:
+     - Doctor: `doctor@phc.gov.in` / `doctor123`
+     - Nurse: `nurse@phc.gov.in` / `nurse123`
+     - Admin: `admin@phc.gov.in` / `admin123`
+   - From the sidebar navigation, open **AI Evaluation** (`/evaluate`).
+
+#### Running & Exporting:
+1. **Choose Split:**
+   - Use **Dev Split** for connectivity checks, prompt tuning, and latency measurement.
+   - Switch to **Test Split** (70 held-out cases) for the official evaluation run.
+2. **Select System Pipeline:**
+   - **System B:** Forced `ONLY_IN_CLOUD` (Cloud AI only, raw output).
+   - **System C:** Forced `ONLY_ON_DEVICE` (On-Device Nano only, raw output). If unavailable, halts with a clean error.
+   - **System D:** Production `PREFER_ON_DEVICE` + `applySafetyAcuityGuard` + heuristic fallback.
+3. **Execution Controls:**
+   - Set inter-call pace delay (default 300ms) to avoid quota rate limits.
+   - Use **Pause** / **Resume** if needed.
+   - If network blips cause individual call failures, use **Retry Failed Cases**.
+4. **Export Run Results:**
+   - Click **Export Results JSON**.
+   - Save the file directly into `evaluation/results/` (e.g., `evaluation/results/system_b_test_results.json`, `evaluation/results/system_c_test_results.json`, `evaluation/results/system_d_test_results.json`).
+
+### D. Scoring & Multi-System Comparison Report
+To score any individual run file and check validity:
+```bash
+npm run eval:score -- evaluation/results/system_d_test_results.json
+```
+
+To aggregate all valid runs, produce the multi-system comparison markdown, and update the README table:
+```bash
+# Generate comparison report across all results
+npm run eval:report -- evaluation/results/*_results.json
+
+# Update the results table in README.md automatically
+npm run eval:report -- --update-readme evaluation/results/*_results.json
+```
+
+---
+
+## 6. Run Order and Tuning Rule
+
+> **Strict Evaluation Protocol:**
+> 1. **Tune on Dev Split Only:** All prompt engineering, temperature calibration, and system adjustments must be conducted exclusively on `evaluation/data/cases.dev.json` (30 cases).
+> 2. **Single Evaluation on Held-Out Test Split:** Once finalized, evaluate Systems B, C, and D on `evaluation/data/cases.test.json` (70 cases) **exactly once**.
+> 3. **Report What Comes Out Honestly:** Report the exact empirical metrics produced on the test split, even if results expose failure modes, over-triage, or under-triage. Do not cherry-pick, prune, or re-tune based on held-out test feedback.
+

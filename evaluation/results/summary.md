@@ -1,9 +1,25 @@
 # Evaluation Scorecard: System A (Rule Engine Baseline Only)
 
-**Evaluation Date:** 2026-11-29T17:26:45.848Z  
-**Evaluated Split:** Test Split (n = 70 cases)  
+**Evaluation Date:** 2026-11-30T06:30:01.775Z  
+**Evaluated Split:** TEST Split (n = 70 cases)  
+**Dataset SHA-256:** `2154faa05acaa2f5b13720599e58633fc33d0a038500ccd02d5555560239e43f`  
 **Reference Framework:** ESI (Emergency Severity Index v4) mapped to 3-tier High/Medium/Low  
 **Environment:** Model: `rule-based-fallback-v1` | SDK: `internal-deterministic-engine` | Browser: `Node.js runtime`
+
+---
+
+## 🔍 Execution Validity Check
+
+- **System Run Status:** **VALID for its stated system**
+- **Inference Source Breakdown:**
+  - `ON_DEVICE`: 0
+  - `IN_CLOUD`: 0
+  - `RULE_BASED`: 70
+  - `UNKNOWN`: 0
+- **Decision Origin:**
+  - AI Output (Parsed): 0
+  - Heuristic Rule Fallback: 70
+
 
 > **Statistical Precision Notice (n = 70):**
 > Because the test cohort comprises 70 held-out cases, bootstrap 95% confidence intervals are naturally wide. These intervals transparently reflect sampling variation and should be interpreted accordingly.

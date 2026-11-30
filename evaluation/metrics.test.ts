@@ -129,3 +129,100 @@ test('bootstrapCI returns reasonable interval and is deterministic with fixed se
   assert.equal(ci1[0], 1.0);
   assert.equal(ci1[1], 1.0);
 });
+
+test('checkRunValidity verifies System B must be 100% IN_CLOUD', async () => {
+  const { checkRunValidity } = await import('./score.js');
+
+  // Synthetic valid test fixture
+  const validB = {
+    system: 'System B',
+    systemId: 'system_b',
+    evaluatedAt: '2026-11-30T00:00:00.000Z',
+    results: [
+      { caseId: 'CASE-001', referencePriority: 'high' as Priority, predictedPriority: 'high' as Priority, latencyMs: 120, inferenceSource: 'IN_CLOUD' },
+      { caseId: 'CASE-002', referencePriority: 'medium' as Priority, predictedPriority: 'medium' as Priority, latencyMs: 130, inferenceSource: 'IN_CLOUD' },
+    ],
+  };
+  const resValid = checkRunValidity(validB);
+  assert.equal(resValid.isValid, true);
+  assert.equal(resValid.nonConformingCount, 0);
+
+  // Synthetic invalid test fixture (one case answered by RULE_BASED fallback)
+  const invalidB = {
+    system: 'System B',
+    systemId: 'system_b',
+    evaluatedAt: '2026-11-30T00:00:00.000Z',
+    results: [
+      { caseId: 'CASE-001', referencePriority: 'high' as Priority, predictedPriority: 'high' as Priority, latencyMs: 120, inferenceSource: 'IN_CLOUD' },
+      { caseId: 'CASE-002', referencePriority: 'medium' as Priority, predictedPriority: 'medium' as Priority, latencyMs: 130, inferenceSource: 'RULE_BASED' },
+    ],
+  };
+  const resInvalid = checkRunValidity(invalidB);
+  assert.equal(resInvalid.isValid, false);
+  assert.equal(resInvalid.nonConformingCount, 1);
+});
+
+test('checkRunValidity verifies System C must be 100% ON_DEVICE', async () => {
+  const { checkRunValidity } = await import('./score.js');
+
+  const validC = {
+    system: 'System C',
+    systemId: 'system_c',
+    evaluatedAt: '2026-11-30T00:00:00.000Z',
+    results: [
+      { caseId: 'CASE-001', referencePriority: 'high' as Priority, predictedPriority: 'high' as Priority, latencyMs: 25, inferenceSource: 'ON_DEVICE' },
+    ],
+  };
+  assert.equal(checkRunValidity(validC).isValid, true);
+
+  const invalidC = {
+    system: 'System C',
+    systemId: 'system_c',
+    evaluatedAt: '2026-11-30T00:00:00.000Z',
+    results: [
+      { caseId: 'CASE-001', referencePriority: 'high' as Priority, predictedPriority: 'high' as Priority, latencyMs: 120, inferenceSource: 'IN_CLOUD' },
+    ],
+  };
+  assert.equal(checkRunValidity(invalidC).isValid, false);
+});
+
+test('report generator formats markdown table and handles TODOs cleanly', async () => {
+  const { formatComparisonTable, buildTodoRow, buildRowFromSummary } = await import('./report.js');
+
+  const todoRow = buildTodoRow('system_c');
+  assert.equal(todoRow.highRecallStr, '*TODO: Run in /evaluate*');
+
+  const dummySummary = {
+    sampleSize: 10,
+    accuracy: 0.9,
+    accuracyCI: [0.8, 1.0] as [number, number],
+    highRecall: 1.0,
+    highRecallCI: [1.0, 1.0] as [number, number],
+    highPrecision: 1.0,
+    mediumRecall: 0.8,
+    mediumPrecision: 0.8,
+    lowRecall: 0.9,
+    lowPrecision: 0.9,
+    underTriageRate: 0.0,
+    underTriageRateCI: [0.0, 0.1] as [number, number],
+    overTriageRate: 0.1,
+    overTriageRateCI: [0.0, 0.2] as [number, number],
+    quadraticKappa: 0.85,
+    quadraticKappaCI: [0.75, 0.95] as [number, number],
+    confusionMatrix: { labels: ['high' as Priority, 'medium' as Priority, 'low' as Priority], matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] },
+    medianLatencyMs: 15,
+    p95LatencyMs: 25,
+    parseFallbackCount: 0,
+    parseFallbackRate: 0,
+    safetyGuardTriggeredCount: 0,
+    safetyGuardTriggeredRate: 0,
+  };
+
+  const completedRow = buildRowFromSummary('system_b', dummySummary);
+  assert.ok(completedRow.highRecallStr.includes('100.0%'));
+
+  const tableMd = formatComparisonTable([completedRow, todoRow]);
+  assert.ok(tableMd.includes('| System | High-Acuity Recall (Safety)'));
+  assert.ok(tableMd.includes('System B'));
+  assert.ok(tableMd.includes('*TODO: Run in /evaluate*'));
+});
