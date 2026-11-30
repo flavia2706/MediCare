@@ -221,9 +221,9 @@ The heuristic rule engine escalated 15 of 20 medium-acuity cases and 3 of 21 low
 ## 6. Who Benefits, and Who Could Be Harmed
 
 ### Potential Beneficiaries
-- **Primary Health Centre Nurses & Triage Staff:** Reduces diagnostic fatigue during patient surges by automating preliminary scoring and flagging red-flag presentations.
-- **Patients with Time-Sensitive Emergencies:** Speeds up identification of critical conditions (e.g., acute respiratory failure, atypical coronary ischemia), placing emergent patients at the front of the line.
-- **Resource-Constrained Clinics:** Provides a structured, auditable queuing mechanism that functions both online and completely offline.
+- **Primary Health Centre Nurses & Triage Staff:** Could help reduce diagnostic fatigue during patient surges by automating preliminary scoring and flagging red-flag presentations.
+- **Patients with Time-Sensitive Emergencies:** Could help speed up identification of critical conditions (e.g., acute respiratory failure, atypical coronary ischemia), placing emergent patients at the front of the line.
+- **Resource-Constrained Clinics:** Designed to provide a structured, auditable queuing mechanism that functions both online and completely offline.
 
 ### Potential Failure Modes & Harms
 - **Under-Triage Risk:** If an algorithm underestimates severity, a patient with a life-threatening illness might wait in a routine queue, leading to preventable clinical deterioration or death.
@@ -237,7 +237,7 @@ The heuristic rule engine escalated 15 of 20 medium-acuity cases and 3 of 21 low
 ## 7. Limitations & Conditions Where It Stops Being Useful
 
 1. **Synthetic Cohort Limitation:** Evaluated on 100 synthetic vignettes rather than prospective real-world clinical patient encounters.
-2. **Draft Reference Labels:** Labels are mapped from ESI/MTS guidelines by algorithm design, not validated by a consensus panel of licensed emergency clinicians.
+2. **Draft Reference Labels:** Labels were drafted by the team with AI assistance from ESI/MTS guidance and are not validated by licensed emergency clinicians.
 3. **Sample Size & Wide Confidence Intervals ($n = 70$):** The 95% bootstrap intervals are wide (e.g., Recall [77.8%, 100.0%]), reflecting expected variance in modest sample sizes.
 4. **Hardware & Engine Drift:** On-device Gemini Nano inference varies based on local client hardware (NPU/GPU memory), Chrome build versions, and Prompt API flags.
 5. **Acuity Guard Boundary:** The clinical safety guard only triggers on specified **red-flag symptoms**. In presentations lacking designated red-flag keywords, the guard does not intervene.
@@ -252,7 +252,7 @@ The heuristic rule engine escalated 15 of 20 medium-acuity cases and 3 of 21 low
 ## 8. Running the Application
 
 ### Prerequisites
-- Node.js 18+ (tested on Node v20 and v26)
+- Node.js 18+
 - npm 9+
 - Desktop Google Chrome (Chrome 139+ required for on-device Gemini Nano execution)
 
@@ -333,6 +333,7 @@ MediGuide was originally created as a rural hospital workflow and offline-first 
 
 ## 11. Attribution
 
+- **AI Assistance**: The 100 synthetic case vignettes and their draft reference labels/rationales were drafted with an AI coding assistant (Claude) from ESI v4 / Manchester Triage System guidance, and have not been clinician-reviewed. The AI coding assistant was also used for help writing code and documentation.
 - **Firebase & Firebase AI Logic (`firebase/ai`)**: Client-side hybrid inference SDK, Firestore database, Firebase Authentication, and App Check.
 - **Google Gemini**: `gemini-3.5-flash-lite` cloud model and Gemini Nano on-device model via the Chrome Prompt API.
 - **Clinical Triage Frameworks**:
